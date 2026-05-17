@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="tr" id="htmlRoot">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MALL OPS — AVM Yönetim Platformu | mallops.pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-deepest: #050b1a; --navy-deep: #0a192f; --navy: #112240; --slate: #1e293b;
+  --platinum: #e2e8f0; --platinum-bright: #f1f5f9; --platinum-soft: rgba(226, 232, 240, 0.12);
+  --silver: #94a3b8; --text-primary: #ccd6f6; --text-secondary: #8892b0; --text-bright: #fff;
+  --green: #64ffda; --easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Manrope', sans-serif; background: var(--navy-deepest); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--platinum); color: var(--navy-deepest); }
+.bg-grid { position: fixed; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(226,232,240,.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(100,255,218,.05) 0%, transparent 40%); pointer-events: none; z-index: 0; }
+
+/* NAV */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px 40px; background: rgba(5,11,26,.65); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(226,232,240,.1); transition: all .3s var(--easing); }
+.nav-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-mark { width: 38px; height: 38px; border: 1.5px solid var(--platinum); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--platinum); font-weight: 800; font-family: 'Playfair Display', serif; font-size: 15px; background: linear-gradient(135deg, transparent, var(--platinum-soft)); }
+.logo-text { display: flex; flex-direction: column; line-height: 1; gap: 2px; }
+.logo-name { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; letter-spacing: .05em; color: var(--text-bright); }
+.logo-domain { font-size: 9px; color: var(--silver); letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: .03em; text-transform: uppercase; transition: color .2s; }
+.nav-links a:hover { color: var(--platinum); }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.lang-switcher { display: flex; background: rgba(255,255,255,.03); border: 1px solid rgba(226,232,240,.15); border-radius: 100px; padding: 3px; font-size: 11px; font-weight: 700; }
+.lang-btn { background: transparent; border: none; color: var(--text-secondary); padding: 6px 12px; cursor: pointer; border-radius: 100px; transition: all .3s; font-family: inherit; }
+.lang-btn.active { background: var(--platinum); color: var(--navy-deepest); }
+.nav-cta { background: transparent; border: 1px solid var(--platinum); color: var(--platinum); padding: 9px 20px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: all .3s; }
+.nav-cta:hover { background: var(--platinum); color: var(--navy-deepest); }
+@media (max-width: 968px) { .nav-links { display: none; } .nav { padding: 14px 18px; } .logo-domain { display: none; } }
+
+/* HERO */
+.hero { min-height: 100vh; padding: 140px 40px 80px; position: relative; z-index: 2; display: flex; align-items: center; overflow: hidden; }
+.hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; opacity: .4; }
+.hero-orb-1 { top: 10%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, var(--platinum) 0%, transparent 70%); animation: float 14s ease-in-out infinite; }
+.hero-orb-2 { bottom: -10%; left: -5%; width: 500px; height: 500px; background: radial-gradient(circle, #1e3a8a 0%, transparent 70%); animation: float 18s ease-in-out infinite reverse; }
+@keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-30px); } }
+.hero-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 3; }
+@media (max-width: 1024px) { .hero-inner { grid-template-columns: 1fr; gap: 60px; text-align: center; } }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px; background: var(--platinum-soft); border: 1px solid rgba(226,232,240,.25); border-radius: 100px; color: var(--platinum); font-size: 11px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 32px; }
+.hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--platinum); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 6vw, 78px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; color: var(--text-bright); margin-bottom: 28px; }
+.hero h1 .accent { font-style: italic; color: var(--platinum); font-weight: 500; }
+.hero-sub { font-size: clamp(15px, 1.4vw, 18px); color: var(--text-secondary); max-width: 560px; margin-bottom: 44px; line-height: 1.7; }
+@media (max-width: 1024px) { .hero-sub { margin: 0 auto 44px; } }
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+@media (max-width: 1024px) { .hero-cta { justify-content: center; } }
+.btn { font-size: 14px; font-weight: 600; letter-spacing: .04em; padding: 16px 32px; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all .3s; border: none; font-family: inherit; }
+.btn-primary { background: linear-gradient(135deg, var(--platinum) 0%, var(--platinum-bright) 100%); color: var(--navy-deepest); box-shadow: 0 8px 24px rgba(226,232,240,.25); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(226,232,240,.4); }
+.btn-secondary { background: rgba(255,255,255,.04); color: var(--text-primary); border: 1px solid rgba(255,255,255,.12); }
+.btn-secondary:hover { border-color: var(--platinum); color: var(--platinum); }
+
+/* MOCKUP */
+.mockup-frame { background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%); border-radius: 18px; border: 1px solid rgba(226,232,240,.18); padding: 18px; box-shadow: 0 30px 60px rgba(0,0,0,.4); transform: perspective(1200px) rotateY(-8deg) rotateX(2deg); transition: transform .6s; }
+.mockup-frame:hover { transform: perspective(1200px) rotateY(-4deg) rotateX(1deg); }
+.mockup-dots { display: flex; gap: 7px; margin-bottom: 16px; }
+.mockup-dots span { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.15); }
+.mockup-screen { background: var(--navy-deepest); border-radius: 10px; padding: 22px; min-height: 380px; }
+.mockup-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.mockup-title { font-family: 'Playfair Display', serif; font-size: 14px; color: var(--text-bright); font-weight: 600; }
+.mockup-badge { font-size: 9px; padding: 3px 9px; background: var(--platinum-soft); color: var(--platinum); border-radius: 100px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.mockup-kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px; }
+.mockup-kpi { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); border-radius: 8px; padding: 12px; }
+.mockup-kpi-label { font-size: 8px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
+.mockup-kpi-val { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--platinum); font-weight: 700; }
+.mockup-chart { height: 130px; border-radius: 8px; margin-bottom: 14px; overflow: hidden; }
+.mockup-chart svg { width: 100%; height: 100%; }
+.mockup-chart-line { fill: none; stroke: var(--platinum); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 8px var(--platinum)); }
+.mockup-row { display: flex; justify-content: space-between; padding: 8px 12px; background: rgba(255,255,255,.02); border-radius: 6px; font-size: 10px; margin-bottom: 4px; }
+.mockup-row span:last-child { color: var(--green); font-weight: 600; }
+
+/* REFS */
+.refs-section { padding: 100px 40px; border-top: 1px solid rgba(226,232,240,.1); border-bottom: 1px solid rgba(226,232,240,.1); position: relative; z-index: 2; overflow: hidden; }
+.refs-inner { max-width: 1400px; margin: 0 auto; }
+.refs-title { font-family: 'Playfair Display', serif; font-size: clamp(22px, 2.5vw, 32px); color: var(--text-bright); text-align: center; margin-bottom: 12px; font-weight: 600; }
+.refs-title em { font-style: italic; color: var(--platinum); }
+.refs-sub { text-align: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 60px; }
+.refs-marquee { position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%); }
+.refs-track { display: flex; gap: 16px; width: max-content; animation: scroll 60s linear infinite; }
+.refs-marquee:hover .refs-track { animation-play-state: paused; }
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ref-card { flex-shrink: 0; background: rgba(255,255,255,.02); border: 1px solid rgba(226,232,240,.1); border-radius: 12px; padding: 24px 28px; min-width: 220px; height: 110px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; transition: all .3s; }
+.ref-card:hover { border-color: rgba(226,232,240,.35); transform: translateY(-4px); }
+.ref-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--text-bright); text-align: center; line-height: 1.1; }
+.ref-city { font-size: 10px; color: var(--silver); text-transform: uppercase; letter-spacing: .18em; font-weight: 600; }
+
+/* SECTION */
+.section { padding: 120px 40px; position: relative; z-index: 2; }
+.section-inner { max-width: 1400px; margin: 0 auto; }
+.section-head { text-align: center; margin-bottom: 80px; max-width: 720px; margin-left: auto; margin-right: auto; }
+.section-eyebrow { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--platinum); font-weight: 600; margin-bottom: 18px; display: block; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 700; color: var(--text-bright); letter-spacing: -.02em; line-height: 1.15; margin-bottom: 20px; }
+.section-title em { font-style: italic; color: var(--platinum); font-weight: 500; }
+.section-sub { font-size: 17px; color: var(--text-secondary); line-height: 1.7; max-width: 620px; margin: 0 auto; }
+
+/* ROLES */
+.roles-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+@media (max-width: 1024px) { .roles-grid { grid-template-columns: 1fr; } }
+.role-card { background: rgba(255,255,255,.02); border: 1px solid rgba(226,232,240,.1); border-radius: 16px; padding: 40px 32px; transition: all .4s; }
+.role-card:hover { transform: translateY(-6px); border-color: rgba(226,232,240,.35); }
+.role-icon { width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg, var(--platinum) 0%, var(--platinum-bright) 100%); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; font-size: 26px; color: var(--navy-deepest); }
+.role-card h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; color: var(--text-bright); margin-bottom: 12px; }
+.role-card .role-sub { font-size: 12px; color: var(--platinum); text-transform: uppercase; letter-spacing: .15em; margin-bottom: 22px; font-weight: 600; }
+.role-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; }
+.role-features { list-style: none; }
+.role-features li { font-size: 13px; color: var(--text-primary); padding: 10px 0; border-top: 1px solid rgba(255,255,255,.05); display: flex; align-items: center; gap: 10px; }
+.role-features li::before { content: ''; width: 5px; height: 5px; background: var(--platinum); border-radius: 50%; }
+
+/* CATALOG */
+.catalog-section { background: linear-gradient(180deg, var(--navy-deepest) 0%, var(--navy-deep) 100%); padding: 120px 0; position: relative; z-index: 2; }
+.catalog-inner { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+.catalog-layout { display: grid; grid-template-columns: 240px 1fr; gap: 60px; align-items: start; }
+@media (max-width: 1024px) { .catalog-layout { grid-template-columns: 1fr; gap: 40px; } }
+.catalog-sidebar { position: sticky; top: 110px; }
+@media (max-width: 1024px) { .catalog-sidebar { position: static; } .catalog-categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; } }
+.catalog-categories { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 1024px) { .catalog-categories { flex-direction: row; } }
+.catalog-categories li { padding: 12px 16px; font-size: 13px; color: var(--text-secondary); cursor: pointer; border-radius: 8px; transition: all .3s; display: flex; align-items: center; justify-content: space-between; gap: 10px; white-space: nowrap; border: 1px solid transparent; user-select: none; }
+.catalog-categories li:hover { color: var(--text-bright); background: rgba(255,255,255,.03); }
+.catalog-categories li.active { background: var(--platinum-soft); color: var(--platinum); border-color: rgba(226,232,240,.3); font-weight: 600; }
+.cat-count { font-size: 11px; padding: 2px 8px; background: rgba(255,255,255,.05); border-radius: 100px; font-weight: 600; }
+.catalog-categories li.active .cat-count { background: var(--platinum); color: var(--navy-deepest); }
+.modules-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+@media (max-width: 768px) { .modules-grid { grid-template-columns: 1fr; } }
+.module-card { background: rgba(255,255,255,.02); border: 1px solid rgba(226,232,240,.08); border-radius: 14px; padding: 28px; transition: all .4s; cursor: pointer; }
+.module-card:hover { transform: translateY(-4px); border-color: rgba(226,232,240,.35); box-shadow: 0 15px 40px rgba(0,0,0,.3); }
+.module-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+.module-icon { width: 52px; height: 52px; border-radius: 12px; background: linear-gradient(135deg, rgba(226,232,240,.12), rgba(226,232,240,.04)); border: 1px solid rgba(226,232,240,.18); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--platinum); flex-shrink: 0; transition: all .3s; }
+.module-card:hover .module-icon { background: linear-gradient(135deg, var(--platinum), var(--platinum-bright)); color: var(--navy-deepest); transform: scale(1.05); }
+.module-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
+.module-category { font-size: 10px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .15em; font-weight: 600; }
+.module-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 18px; }
+.module-detail-btn { font-size: 11px; color: var(--platinum); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.05); transition: gap .3s; }
+.module-card:hover .module-detail-btn { gap: 12px; }
+
+/* PACKAGES */
+.packages-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+@media (max-width: 1024px) { .packages-grid { grid-template-columns: 1fr; max-width: 480px; } }
+.package { background: rgba(255,255,255,.02); border: 1px solid rgba(226,232,240,.12); border-radius: 18px; padding: 44px 32px; position: relative; transition: all .4s; overflow: hidden; }
+.package::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.package.starter::before { background: linear-gradient(90deg, #64748b, #94a3b8, #64748b); }
+.package.pro::before { background: linear-gradient(90deg, #94a3b8, #e2e8f0, #94a3b8); }
+.package.enterprise::before { background: linear-gradient(90deg, #cbd5e1, #f1f5f9, #cbd5e1); }
+.package.popular { transform: scale(1.04); border-color: var(--platinum); background: rgba(226,232,240,.04); box-shadow: 0 25px 60px rgba(226,232,240,.12); }
+@media (max-width: 1024px) { .package.popular { transform: none; } }
+.package:hover { border-color: var(--platinum); transform: translateY(-4px); }
+.package.popular:hover { transform: scale(1.04) translateY(-4px); }
+@media (max-width: 1024px) { .package.popular:hover { transform: translateY(-4px); } }
+.popular-badge { position: absolute; top: 22px; right: 22px; background: linear-gradient(135deg, var(--platinum), var(--platinum-bright)); color: var(--navy-deepest); font-size: 10px; font-weight: 800; padding: 6px 12px; border-radius: 100px; letter-spacing: .1em; text-transform: uppercase; }
+.package-tier { font-size: 11px; color: var(--text-secondary); letter-spacing: .2em; text-transform: uppercase; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.tier-icon { font-size: 18px; color: var(--platinum); }
+.package h3 { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: var(--text-bright); margin-bottom: 8px; }
+.package-slogan { font-style: italic; color: var(--platinum); font-size: 14px; margin-bottom: 28px; font-family: 'Playfair Display', serif; min-height: 42px; }
+.package-count { display: flex; align-items: baseline; gap: 8px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 24px; }
+.package-count-num { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; color: var(--platinum); line-height: 1; }
+.package-count-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .15em; font-weight: 600; }
+.package-features { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; }
+.package-features li { font-size: 13px; color: var(--text-primary); display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+.package-features li::before { content: '✓'; color: var(--platinum); font-weight: 700; flex-shrink: 0; }
+.package-actions { display: flex; flex-direction: column; gap: 8px; }
+.package-cta-detail, .package-cta { width: 100%; padding: 14px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; border-radius: 8px; transition: all .3s; font-family: inherit; }
+.package-cta-detail { background: transparent; border: 1px solid rgba(226,232,240,.2); color: var(--text-primary); }
+.package-cta-detail:hover { border-color: var(--platinum); color: var(--platinum); }
+.package-cta { background: transparent; border: 1px solid rgba(226,232,240,.35); color: var(--platinum); }
+.package.popular .package-cta { background: linear-gradient(135deg, var(--platinum), var(--platinum-bright)); color: var(--navy-deepest); border-color: transparent; }
+.package-cta:hover { background: var(--platinum); color: var(--navy-deepest); transform: translateY(-2px); }
+
+/* CTA */
+.cta-section { padding: 140px 40px; text-align: center; position: relative; z-index: 2; background: linear-gradient(180deg, var(--navy-deep), var(--navy-deepest)); }
+.cta-inner { max-width: 800px; margin: 0 auto; }
+.cta-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 5vw, 58px); font-weight: 700; color: var(--text-bright); line-height: 1.15; margin-bottom: 24px; }
+.cta-section h2 em { font-style: italic; color: var(--platinum); font-weight: 500; }
+.cta-section p { font-size: 17px; color: var(--text-secondary); margin-bottom: 44px; }
+.cta-form { display: flex; gap: 12px; max-width: 520px; margin: 0 auto; flex-wrap: wrap; }
+.cta-form input { flex: 1; min-width: 200px; padding: 16px 22px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; color: var(--text-bright); font-family: inherit; font-size: 14px; }
+.cta-form input::placeholder { color: var(--text-secondary); }
+.cta-form input:focus { outline: none; border-color: var(--platinum); }
+
+/* FOOTER */
+.footer { padding: 80px 40px 40px; border-top: 1px solid rgba(226,232,240,.1); position: relative; z-index: 2; background: var(--navy-deepest); }
+.footer-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; padding-bottom: 50px; border-bottom: 1px solid rgba(226,232,240,.08); }
+@media (max-width: 968px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
+@media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; gap: 36px; } }
+.footer-col h4 { font-family: "Playfair Display", serif; font-size: 14px; color: var(--platinum); margin-bottom: 18px; letter-spacing: .15em; text-transform: uppercase; font-weight: 600; }
+.footer-brand-block { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.footer-about { color: var(--text-secondary); font-size: 13px; line-height: 1.7; margin-bottom: 22px; max-width: 320px; }
+.footer-social { display: flex; gap: 10px; }
+.footer-social a { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.04); border: 1px solid rgba(226,232,240,.12); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all .3s; }
+.footer-social a:hover { background: var(--platinum); color: var(--navy-deepest); border-color: var(--platinum); transform: translateY(-2px); }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul a { color: var(--text-secondary); text-decoration: none; font-size: 13.5px; transition: color .2s; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.footer-col ul a:hover { color: var(--platinum); }
+.footer-col ul li.with-icon { display: flex; align-items: flex-start; gap: 10px; color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+.footer-col ul li.with-icon .ico { color: var(--platinum); flex-shrink: 0; margin-top: 2px; font-size: 12px; }
+.footer-bottom { max-width: 1400px; margin: 30px auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-copy { color: var(--text-secondary); font-size: 12px; }
+.footer-copy strong { color: var(--text-primary); font-weight: 600; }
+.footer-domain { color: var(--platinum); font-weight: 600; letter-spacing: .1em; }
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { color: var(--text-secondary); text-decoration: none; font-size: 12px; transition: color .2s; cursor: pointer; }
+.footer-legal a:hover { color: var(--platinum); }
+
+/* CONTACT MODAL */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+@media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-card { background: rgba(255,255,255,.03); border: 1px solid rgba(226,232,240,.1); border-radius: 12px; padding: 18px 20px; transition: all .3s; }
+.contact-card:hover { border-color: var(--platinum); transform: translateY(-2px); }
+.contact-card-icon { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--platinum), var(--platinum-bright)); color: var(--navy-deepest); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
+.contact-card-label { font-size: 10px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .15em; font-weight: 600; margin-bottom: 6px; }
+.contact-card-value { font-size: 14px; color: var(--text-bright); font-weight: 500; line-height: 1.5; }
+.contact-card-value a { color: var(--text-bright); text-decoration: none; transition: color .2s; }
+.contact-card-value a:hover { color: var(--platinum); }
+.contact-card-sub { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+
+/* MODALS */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(5,11,26,.85); backdrop-filter: blur(12px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-backdrop.show { display: flex; animation: fadeIn .3s; }
+.modal { background: linear-gradient(180deg, var(--navy), var(--navy-deep)); border: 1px solid rgba(226,232,240,.2); border-radius: 20px; max-width: 720px; width: 100%; max-height: 92vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: slideUp .4s; position: relative; }
+.modal-wide { max-width: 920px; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.modal-header { padding: 28px 36px; border-bottom: 1px solid rgba(226,232,240,.1); display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; position: relative; }
+.modal-header-content { display: flex; gap: 18px; align-items: flex-start; flex: 1; }
+.modal-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, var(--platinum), var(--platinum-bright)); color: var(--navy-deepest); display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; box-shadow: 0 8px 20px rgba(226,232,240,.25); }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--text-bright); line-height: 1.2; margin-bottom: 6px; }
+.modal-eyebrow { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--platinum); font-weight: 700; }
+.modal-close { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(226,232,240,.15); color: var(--text-primary); cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all .3s; }
+.modal-close:hover { background: var(--platinum); color: var(--navy-deepest); transform: rotate(90deg); }
+.modal-body { padding: 32px 36px; overflow-y: auto; flex: 1; -webkit-overflow-scrolling: touch; }
+.modal-section { margin-bottom: 28px; }
+.modal-section:last-child { margin-bottom: 0; }
+.modal-section-title { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--platinum); font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.modal-section-title::before { content: ''; width: 4px; height: 14px; background: var(--platinum); border-radius: 2px; }
+.modal-body p { font-size: 14.5px; color: var(--text-primary); line-height: 1.75; margin-bottom: 14px; }
+.modal-feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .modal-feature-grid { grid-template-columns: 1fr; } }
+.modal-feature { background: rgba(255,255,255,.03); border: 1px solid rgba(226,232,240,.08); border-radius: 10px; padding: 14px 16px; display: flex; gap: 12px; }
+.modal-feature-icon { color: var(--platinum); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.modal-feature-text { font-size: 13px; color: var(--text-primary); line-height: 1.5; }
+.modal-feature-text strong { color: var(--text-bright); font-weight: 600; display: block; margin-bottom: 2px; }
+.scenario-box { background: linear-gradient(135deg, rgba(226,232,240,.06), rgba(226,232,240,.02)); border: 1px solid rgba(226,232,240,.15); border-radius: 12px; padding: 20px 24px; }
+.scenario-box .scenario-label { font-size: 11px; color: var(--platinum); letter-spacing: .15em; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
+.scenario-box p { font-style: italic; color: var(--text-primary); line-height: 1.75; margin: 0; font-family: 'Playfair Display', serif; font-size: 15px; }
+.modal-footer { padding: 22px 36px; border-top: 1px solid rgba(226,232,240,.1); display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; background: rgba(5,11,26,.4); }
+
+/* PACKAGE DETAIL */
+.pkg-modules-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 600px) { .pkg-modules-list { grid-template-columns: 1fr; } }
+.pkg-module-item { background: rgba(255,255,255,.03); border: 1px solid rgba(226,232,240,.08); border-radius: 10px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-size: 13px; }
+.pkg-module-item-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(226,232,240,.1); border: 1px solid rgba(226,232,240,.15); display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--platinum); flex-shrink: 0; }
+.pkg-module-item-text { color: var(--text-primary); font-weight: 500; }
+
+/* PURCHASE FORM */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+.form-group { margin-bottom: 14px; display: block; }
+.form-label { font-size: 11px; color: var(--text-secondary); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; display: block; }
+.form-label .required { color: #ef4444; }
+.form-input, .form-textarea { width: 100%; padding: 14px 16px; background: rgba(15, 23, 42, 0.6); border: 1.5px solid rgba(226, 232, 240, 0.2); border-radius: 8px; color: #ffffff; font-family: inherit; font-size: 14px; transition: all .3s; display: block; box-sizing: border-box; }
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(148, 163, 184, 0.6); }
+.form-input:focus, .form-textarea:focus { outline: none; border-color: var(--platinum); background: rgba(15, 23, 42, 0.9); box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.1); }
+.form-input:hover, .form-textarea:hover { border-color: rgba(226, 232, 240, 0.35); }
+.form-textarea { min-height: 90px; resize: vertical; }
+.form-row > div { display: flex; flex-direction: column; }
+.iban-box { background: linear-gradient(135deg, rgba(100,255,218,.05), rgba(100,255,218,.01)); border: 1px solid rgba(100,255,218,.2); border-radius: 12px; padding: 18px 22px; margin-bottom: 20px; }
+.iban-label { font-size: 11px; color: var(--green); letter-spacing: .15em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+.iban-value { font-family: 'Courier New', monospace; font-size: 17px; font-weight: 700; color: var(--text-bright); letter-spacing: .05em; margin-bottom: 6px; word-break: break-all; }
+.iban-info { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.iban-copy { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: rgba(100,255,218,.1); border: 1px solid rgba(100,255,218,.3); border-radius: 6px; color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: all .3s; }
+.iban-copy:hover { background: rgba(100,255,218,.2); }
+.file-upload { background: rgba(15, 23, 42, 0.4); border: 2px dashed rgba(226, 232, 240, 0.25); border-radius: 12px; padding: 32px 24px; text-align: center; cursor: pointer; transition: all .3s; display: block; }
+.file-upload:hover { border-color: var(--platinum); background: rgba(15, 23, 42, 0.6); transform: translateY(-1px); }
+.file-upload-icon { font-size: 32px; color: var(--platinum); margin-bottom: 8px; }
+.file-upload-text { font-size: 13px; color: var(--text-primary); font-weight: 600; margin-bottom: 4px; }
+.file-upload-sub { font-size: 11px; color: var(--text-secondary); }
+.file-upload input { display: none; }
+.file-selected { color: var(--green); }
+
+/* SUCCESS */
+.success-icon { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--green), #4ade80); display: flex; align-items: center; justify-content: center; font-size: 38px; color: var(--navy-deepest); margin: 0 auto 24px; box-shadow: 0 12px 28px rgba(100,255,218,.3); }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s var(--easing), transform .8s var(--easing); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+/* FAQ SECTION */
+.faq-section { padding: 120px 40px; position: relative; z-index: 2; background: linear-gradient(180deg, var(--navy-deep), var(--navy-deepest)); }
+.faq-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--platinum), transparent); opacity: .3; }
+.faq-grid { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.faq-item { background: rgba(255,255,255,.025); border: 1px solid rgba(226,232,240,.1); border-radius: 14px; overflow: hidden; transition: all .3s var(--easing); }
+.faq-item:hover { border-color: rgba(226,232,240,.25); }
+.faq-item.open { border-color: var(--platinum); background: rgba(226,232,240,.04); }
+.faq-question { padding: 22px 28px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 15px; font-weight: 600; color: var(--text-bright); font-family: 'Playfair Display', serif; letter-spacing: -.005em; user-select: none; }
+.faq-question .faq-q-num { font-size: 11px; color: var(--platinum); letter-spacing: .15em; font-weight: 700; font-family: 'Manrope', sans-serif; min-width: 28px; }
+.faq-question .faq-q-text { flex: 1; }
+.faq-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(226,232,240,.08); border: 1px solid rgba(226,232,240,.15); display: flex; align-items: center; justify-content: center; color: var(--platinum); font-size: 16px; flex-shrink: 0; transition: all .3s var(--easing); }
+.faq-item.open .faq-icon { background: var(--platinum); color: var(--navy-deepest); transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height .4s var(--easing); }
+.faq-item.open .faq-answer { max-height: 500px; }
+.faq-answer-inner { padding: 0 28px 24px 64px; font-size: 14px; color: var(--text-secondary); line-height: 1.75; }
+.faq-answer-inner strong { color: var(--platinum); font-weight: 600; }
+@media (max-width: 600px) {
+  .faq-question { padding: 18px 20px; font-size: 14px; gap: 14px; }
+  .faq-answer-inner { padding: 0 20px 20px 50px; font-size: 13.5px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">M</span>
+      <span class="logo-text">
+        <span class="logo-name">MALL OPS</span>
+        <span class="logo-domain">mallops.pro</span>
+      </span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#modules" data-i18n="nav.modules">Modüller</a></li>
+      <li><a href="#packages" data-i18n="nav.packages">Paketler</a></li>
+      <li><a href="#refs" data-i18n="nav.refs">Referanslar</a></li>
+      <li><a href="#faq" data-i18n="nav.faq">SSS</a></li>
+      <li><a onclick="openContactModal()" style="cursor:pointer;" data-i18n="nav.contact">İletişim</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('tr')" id="btnTR">TR</button>
+        <button class="lang-btn" onclick="setLang('en')" id="btnEN">EN</button>
+      </div>
+      <button class="nav-cta" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})" data-i18n="nav.cta">Satın Al</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow" data-i18n="hero.eyebrow">Türkiye'nin Birinci AVM Platformu</div>
+      <h1 data-i18n-html="hero.title">AVM Operasyonlarında<br><span class="accent">Dijital Dönüşüm</span><br>Zirvesi.</h1>
+      <p class="hero-sub" data-i18n-html="hero.sub">Tek platform, tam kontrol. 24 entegre modül ile <strong style="color:var(--platinum);">MALL OPS</strong> sektörün öncüleri arasına katılın.</p>
+      <div class="hero-cta">
+        <a href="#modules" class="btn btn-primary"><span data-i18n="hero.btnPrimary">Modülleri Keşfet</span><span>→</span></a>
+        <a href="#packages" class="btn btn-secondary" data-i18n="hero.btnSecondary">Hemen Satın Al</a>
+      </div>
+    </div>
+    <div>
+      <div class="mockup-frame">
+        <div class="mockup-dots"><span></span><span></span><span></span></div>
+        <div class="mockup-screen">
+          <div class="mockup-header">
+            <div class="mockup-title" data-i18n="hero.mockTitle">Yönetim Panosu</div>
+            <div class="mockup-badge" data-i18n="hero.mockBadge">CANLI</div>
+          </div>
+          <div class="mockup-kpis">
+            <div class="mockup-kpi"><div class="mockup-kpi-label" data-i18n="hero.mockKpi1">Mağaza</div><div class="mockup-kpi-val">247</div></div>
+            <div class="mockup-kpi"><div class="mockup-kpi-label" data-i18n="hero.mockKpi2">Aylık Ciro</div><div class="mockup-kpi-val">₺48M</div></div>
+            <div class="mockup-kpi"><div class="mockup-kpi-label" data-i18n="hero.mockKpi3">Doluluk</div><div class="mockup-kpi-val">94%</div></div>
+          </div>
+          <div class="mockup-chart"><svg viewBox="0 0 320 130" preserveAspectRatio="none"><path class="mockup-chart-line" d="M 0 90 Q 40 75, 60 70 T 120 55 T 180 40 T 240 28 T 320 18" /></svg></div>
+          <div class="mockup-row"><span data-i18n="hero.row1">Bakım Tamamlandı</span><span>+12</span></div>
+          <div class="mockup-row"><span data-i18n="hero.row2">Yeni Kiracı</span><span>+3</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="refs-section" id="refs">
+  <div class="refs-inner">
+    <h2 class="refs-title" data-i18n-html="refs.title">Hedeflediğimiz <em>Türkiye'nin 30+ büyük AVM’si</em></h2>
+    <p class="refs-sub" data-i18n="refs.sub">Sektörün öncüleri için tasarlandı</p>
+    <div class="refs-marquee"><div class="refs-track" id="refsTrack"></div></div>
+  </div>
+</section>
+
+<section class="section reveal" id="roles">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="roles.eyebrow">Her Rol için Tasarlandı</span>
+      <h2 class="section-title" data-i18n-html="roles.title">Tek platform, <em>dört kullanıcı dünyası.</em></h2>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-icon">⊕</div>
+        <div class="role-sub" data-i18n="roles.role1Sub">Yönetici</div>
+        <h3 data-i18n="roles.role1Title">Vendor Paneli</h3>
+        <p data-i18n="roles.role1Desc">AVM yöneticisi için tam yetki: finansal raporlar, kiracı performansı, bakım takibi ve stratejik karar destek araçları.</p>
+        <ul class="role-features">
+          <li data-i18n="roles.role1F1">BI Dashboard & Analitik</li>
+          <li data-i18n="roles.role1F2">Kiracı & Mağaza CRM</li>
+          <li data-i18n="roles.role1F3">Sözleşme & Mali İşler</li>
+          <li data-i18n="roles.role1F4">Modül & Yetki Yönetimi</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">◆</div>
+        <div class="role-sub" data-i18n="roles.role2Sub">Saha Ekibi</div>
+        <h3 data-i18n="roles.role2Title">Personel Paneli</h3>
+        <p data-i18n="roles.role2Desc">Mobil öncelikli arayüz. Saha personeli için QR devriye, arıza bildirimi, görev listesi ve mesai takibi.</p>
+        <ul class="role-features">
+          <li data-i18n="roles.role2F1">QR Kod ile Devriye</li>
+          <li data-i18n="roles.role2F2">Görev & Bildirim Takibi</li>
+          <li data-i18n="roles.role2F3">Mesai Giriş/Çıkış</li>
+          <li data-i18n="roles.role2F4">Anlık Fotoğraflı Rapor</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">◇</div>
+        <div class="role-sub" data-i18n="roles.role3Sub">Mağaza</div>
+        <h3 data-i18n="roles.role3Title">Kiracı Paneli</h3>
+        <p data-i18n="roles.role3Desc">Mağaza yetkilileri için sadeleştirilmiş portal. Ciro bildirimi, fatura takibi, AVM duyuruları.</p>
+        <ul class="role-features">
+          <li data-i18n="roles.role3F1">Aylık Ciro Bildirimi</li>
+          <li data-i18n="roles.role3F2">Fatura & Tahsilat</li>
+          <li data-i18n="roles.role3F3">Performans Karşılaştırma</li>
+          <li data-i18n="roles.role3F4">Online Toplantı</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog-section reveal" id="modules">
+  <div class="catalog-inner">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="modules.eyebrow">Modül Kataloğu</span>
+      <h2 class="section-title" data-i18n-html="modules.title">24 modül, <em>tek omurga.</em></h2>
+      <p class="section-sub" data-i18n="modules.sub">Her kart tıklanabilir — detaylı incelemek için modüle dokunun.</p>
+    </div>
+    <div class="catalog-layout">
+      <aside class="catalog-sidebar">
+        <ul class="catalog-categories" id="catCategories">
+          <li class="active" data-cat="hepsi"><span data-i18n="cat.all">Tüm Modüller</span> <span class="cat-count">24</span></li>
+          <li data-cat="mali">💼 <span data-i18n="cat.mali">Mali İşler</span> <span class="cat-count">5</span></li>
+          <li data-cat="ik">👔 <span data-i18n="cat.ik">İnsan Kaynakları</span> <span class="cat-count">2</span></li>
+          <li data-cat="operasyon">⚙️ <span data-i18n="cat.operasyon">Operasyon</span> <span class="cat-count">12</span></li>
+          <li data-cat="analiz">📊 <span data-i18n="cat.analiz">Analiz</span> <span class="cat-count">2</span></li>
+          <li data-cat="guvenlik">🛡️ <span data-i18n="cat.guvenlik">Güvenlik</span> <span class="cat-count">1</span></li>
+          <li data-cat="hukuk">📑 <span data-i18n="cat.hukuk">Hukuki</span> <span class="cat-count">1</span></li>
+          <li data-cat="pazarlama">📺 <span data-i18n="cat.pazarlama">Pazarlama</span> <span class="cat-count">1</span></li>
+        </ul>
+      </aside>
+      <div class="modules-grid" id="modulesGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="packages">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="packages.eyebrow">Üyelik Paketleri</span>
+      <h2 class="section-title" data-i18n-html="packages.title">Hangi seviye <em>size yakışır?</em></h2>
+      <p class="section-sub" data-i18n="packages.sub">Detayları inceleyin ve ihtiyacınıza uygun paketi satın alın.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="package starter">
+        <div class="package-tier"><span class="tier-icon">⬡</span> <span data-i18n="pkg.starterTier">Başlangıç</span></div>
+        <h3>Starter</h3>
+        <p class="package-slogan" data-i18n="pkg.starterSlogan">İşletme temelleri için doğru başlangıç.</p>
+        <div class="package-count"><span class="package-count-num">13</span><span class="package-count-label" data-i18n="pkg.modulesInc">Modül Dahil</span></div>
+        <ul class="package-features">
+          <li data-i18n="pkg.s1">Bakım & Arıza Yönetimi</li>
+          <li data-i18n="pkg.s2">Personel Yönetimi</li>
+          <li data-i18n="pkg.s3">Temizlik Takibi</li>
+          <li data-i18n="pkg.s4">Dış Servis & Enerji</li>
+          <li data-i18n="pkg.s5">Planlama & Takvim</li>
+          <li data-i18n="pkg.s6">Dijital Pano</li>
+          <li data-i18n="pkg.s7">Teknik Envanter</li>
+        </ul>
+        <div class="package-actions">
+          <button class="package-cta-detail" onclick="openPackageModal('STARTER')" data-i18n="pkg.detail">Detaylı İncele</button>
+          <button class="package-cta" onclick="openPurchaseModal('STARTER')" data-i18n="pkg.buy">Satın Al</button>
+        </div>
+      </div>
+      <div class="package pro popular">
+        <div class="popular-badge" data-i18n="pkg.popular">En Popüler</div>
+        <div class="package-tier"><span class="tier-icon">⬢</span> <span data-i18n="pkg.proTier">Profesyonel</span></div>
+        <h3>Professional</h3>
+        <p class="package-slogan" data-i18n="pkg.proSlogan">Operasyonel güç ve büyüme.</p>
+        <div class="package-count"><span class="package-count-num">18</span><span class="package-count-label" data-i18n="pkg.modulesInc">Modül Dahil</span></div>
+        <ul class="package-features">
+          <li data-i18n="pkg.p1">Starter'daki tüm modüller</li>
+          <li data-i18n="pkg.p2">Muhasebe & e-Fatura</li>
+          <li data-i18n="pkg.p3">CRM & Müşteri Yönetimi</li>
+          <li data-i18n="pkg.p4">Mağaza Performans</li>
+          <li data-i18n="pkg.p5">Kiralama Yönetimi</li>
+          <li data-i18n="pkg.p6">İK Yönetimi</li>
+          <li data-i18n="pkg.p7">Online Toplantı</li>
+        </ul>
+        <div class="package-actions">
+          <button class="package-cta-detail" onclick="openPackageModal('PROFESSIONAL')" data-i18n="pkg.detail">Detaylı İncele</button>
+          <button class="package-cta" onclick="openPurchaseModal('PROFESSIONAL')" data-i18n="pkg.buy">Satın Al</button>
+        </div>
+      </div>
+      <div class="package enterprise">
+        <div class="package-tier"><span class="tier-icon">⬣</span> <span data-i18n="pkg.entTier">Kurumsal</span></div>
+        <h3>Enterprise</h3>
+        <p class="package-slogan" data-i18n="pkg.entSlogan">Sınırsız hakimiyet, tam kontrol.</p>
+        <div class="package-count"><span class="package-count-num">23</span><span class="package-count-label" data-i18n="pkg.modulesInc">Modül Dahil</span></div>
+        <ul class="package-features">
+          <li data-i18n="pkg.e1">Professional'daki tüm modüller</li>
+          <li data-i18n="pkg.e2">Business Intelligence</li>
+          <li data-i18n="pkg.e3">İleri Güvenlik (QR)</li>
+          <li data-i18n="pkg.e4">Tedarik Yönetimi</li>
+          <li data-i18n="pkg.e5">Depo Yönetimi (WMS)</li>
+          <li data-i18n="pkg.e6">Lojistik & Sevkiyat</li>
+          <li data-i18n="pkg.e7">Tüm Raporlar & Sözleşmeler</li>
+        </ul>
+        <div class="package-actions">
+          <button class="package-cta-detail" onclick="openPackageModal('ENTERPRISE')" data-i18n="pkg.detail">Detaylı İncele</button>
+          <button class="package-cta" onclick="openPurchaseModal('ENTERPRISE')" data-i18n="pkg.buy">Satın Al</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section reveal" id="faq">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="faq.eyebrow">Sıkça Sorulan Sorular</span>
+      <h2 class="section-title" data-i18n-html="faq.title">Aklınızdaki <em>her soruya cevap.</em></h2>
+      <p class="section-sub" data-i18n="faq.sub">MALL OPS hakkında en çok merak edilen sorulara cevaplar.</p>
+    </div>
+    <div class="faq-grid" id="faqGrid"></div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <h2 data-i18n-html="cta.title">Platformu <em>kendi gözünüzle</em> görün.</h2>
+    <p data-i18n="cta.sub">Demo talep edin, uzman ekibimiz 24 saat içinde sizinle iletişime geçsin.</p>
+    <form class="cta-form" onsubmit="event.preventDefault(); alert(currentLang === 'tr' ? 'Talebiniz alındı.' : 'Request received.');">
+      <input type="text" data-i18n-placeholder="cta.name" placeholder="AVM / Firma Adınız" required />
+      <input type="email" data-i18n-placeholder="cta.email" placeholder="E-posta Adresiniz" required />
+      <button type="submit" class="btn btn-primary"><span data-i18n="cta.btn">Demo Talep Et</span><span>→</span></button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <!-- BRAND -->
+    <div class="footer-col">
+      <div class="footer-brand-block">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">
+          <span class="logo-name">MALL OPS</span>
+          <span class="logo-domain">mallops.pro</span>
+        </span>
+      </div>
+      <p class="footer-about" data-i18n="footer.about">AVM operasyonlarında dijital dönüşümün zirvesi. 24 entegre modül, tek omurga, tam kontrol.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="#" aria-label="X" title="X (Twitter)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="Instagram" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="#" aria-label="YouTube" title="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="footer-col">
+      <h4 data-i18n="footer.product">Ürün</h4>
+      <ul>
+        <li><a href="#modules" data-i18n="footer.modulesLink">Modüller</a></li>
+        <li><a href="#packages" data-i18n="footer.packagesLink">Paketler</a></li>
+        <li><a href="#refs" data-i18n="footer.refsLink">Referanslar</a></li>
+        <li><a href="#roles" data-i18n="footer.rolesLink">Kullanıcı Rolleri</a></li>
+        <li><a onclick="openContactModal()" data-i18n="footer.demoLink">Demo İste</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4 data-i18n="footer.contactTitle">İletişim</h4>
+      <ul>
+        <li class="with-icon"><span class="ico">📞</span><span><a href="tel:+908502000000" style="color:inherit;text-decoration:none;">+90 850 200 00 00</a></span></li>
+        <li class="with-icon"><span class="ico">📧</span><span><a href="mailto:info@mallops.pro" style="color:inherit;text-decoration:none;">info@mallops.pro</a></span></li>
+        <li class="with-icon"><span class="ico">📍</span><span data-i18n="footer.address">Maslak, Sarıyer / İstanbul</span></li>
+        <li class="with-icon"><span class="ico">⏰</span><span data-i18n="footer.hours">7/24 Teknik Destek</span></li>
+      </ul>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="footer-col">
+      <h4 data-i18n="footer.support">Destek</h4>
+      <ul>
+        <li><a onclick="openContactModal()" data-i18n="footer.contactUs">Bize Ulaşın</a></li>
+        <li><a href="mailto:satis@mallops.pro" data-i18n="footer.salesEmail">Satış: satis@mallops.pro</a></li>
+        <li><a href="mailto:destek@mallops.pro" data-i18n="footer.supportEmail">Destek: destek@mallops.pro</a></li>
+        <li><a href="#faq" data-i18n="footer.docs">SSS - Sıkça Sorulan Sorular</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">
+      © 2026 <strong>MALL OPS</strong>. <span data-i18n="footer.rights">Tüm hakları saklıdır.</span> <span class="footer-domain">mallops.pro</span>
+    </div>
+    <div class="footer-legal">
+      <a data-i18n="footer.privacy">Gizlilik Politikası</a>
+      <a data-i18n="footer.terms">Kullanım Şartları</a>
+      <a data-i18n="footer.kvkk">KVKK</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="moduleModal" onclick="if(event.target===this) closeModal('moduleModal')">
+  <div class="modal" id="moduleModalContent"></div>
+</div>
+<div class="modal-backdrop" id="packageModal" onclick="if(event.target===this) closeModal('packageModal')">
+  <div class="modal modal-wide" id="packageModalContent"></div>
+</div>
+<div class="modal-backdrop" id="purchaseModal" onclick="if(event.target===this) closeModal('purchaseModal')">
+  <div class="modal modal-wide" id="purchaseModalContent"></div>
+</div>
+<div class="modal-backdrop" id="successModal">
+  <div class="modal" id="successModalContent"></div>
+</div>
+<div class="modal-backdrop" id="contactModal" onclick="if(event.target===this) closeModal('contactModal')">
+  <div class="modal modal-wide" id="contactModalContent"></div>
+</div>
+
+<!-- BOLUM 2/3 - SCRIPT BURAYA GELECEK -->
+<script id="dataScript">
+// ═══════════════════════════════════════════════════════════════
+// MALL OPS - BÖLÜM 2/3: VERİ TABANI + RENDER + MODAL FONKSİYONLARI
+// part1 dosyasındaki &lt;script id="dataScript"&gt;...&lt;/script&gt; bloğunu
+// AŞAĞIDAKİ KOD İLE TAMAMEN DEĞİŞTİR
+// ═══════════════════════════════════════════════════════════════
+
+// ═══════════════ 30 BÜYÜK AVM ═══════════════
+const avms = [
+  { name: 'Forum İstanbul', city: 'İstanbul' }, { name: 'Mall of İstanbul', city: 'Başakşehir' },
+  { name: 'İstinyePark', city: 'Sarıyer' }, { name: 'Zorlu Center', city: 'Beşiktaş' },
+  { name: 'Cevahir AVM', city: 'Şişli' }, { name: 'Kanyon', city: 'Levent' },
+  { name: 'Akasya', city: 'Üsküdar' }, { name: 'Emaar Square', city: 'Üsküdar' },
+  { name: 'Marmara Forum', city: 'Bakırköy' }, { name: 'Vadistanbul', city: 'Sarıyer' },
+  { name: 'Marmara Park', city: 'Beylikdüzü' }, { name: 'Vialand', city: 'Eyüp' },
+  { name: 'Palladium', city: 'Ataşehir' }, { name: 'Metropol İstanbul', city: 'Ataşehir' },
+  { name: 'Torium', city: 'Esenyurt' }, { name: 'Akmerkez', city: 'Etiler' },
+  { name: 'Capacity', city: 'Bakırköy' }, { name: 'Galleria', city: 'Ataköy' },
+  { name: 'Ankamall', city: 'Ankara' }, { name: 'Panora', city: 'Ankara' },
+  { name: 'Kentpark', city: 'Ankara' }, { name: 'Antares', city: 'Ankara' },
+  { name: 'CEPA', city: 'Ankara' }, { name: 'Gordion', city: 'Ankara' },
+  { name: 'Agora', city: 'İzmir' }, { name: 'Mavibahçe', city: 'İzmir' },
+  { name: 'Optimum', city: 'İzmir' }, { name: 'MarkAntalya', city: 'Antalya' },
+  { name: 'TerraCity', city: 'Antalya' }, { name: 'Korupark', city: 'Bursa' }
+];
+
+const track = document.getElementById('refsTrack');
+[...avms, ...avms].forEach(a => {
+  const c = document.createElement('div');
+  c.className = 'ref-card';
+  c.innerHTML = `<div class="ref-name">${a.name}</div><div class="ref-city">${a.city}</div>`;
+  track.appendChild(c);
+});
+
+// ═══════════════ 24 MODÜL — DETAYLI VERİ ═══════════════
+const modulesData = {
+  tr: [
+    { id: 'muhasebe', icon: '◈', title: 'Muhasebe', cat: 'mali', catLabel: 'Mali İşler',
+      desc: 'Tam kapsamlı muhasebe yönetimi. Faturalar, cari, KDV, bütçe tek omurgada.',
+      detayAciklama: 'AVM\'nizin tüm finansal hareketlerini tek merkezde yönetin. Gelen-giden faturalar, cari hesap takibi, KDV beyan hazırlığı, bütçe planlama ve tahsilat süreçleri entegre çalışır.',
+      ozellikler: [
+        { ad: 'Cari Hesap Yönetimi', detay: 'Müşteri-tedarikçi cari kayıtları, bakiye takibi' },
+        { ad: 'KDV Beyan Hazırlığı', detay: 'Aylık KDV beyan tutarları otomatik hesaplanır' },
+        { ad: 'Bütçe & Tahsilat', detay: 'Aylık/yıllık bütçe karşılaştırması, vade takibi' },
+        { ad: 'Mali Raporlar', detay: 'Bilanço, gelir tablosu, nakit akış raporu' }
+      ],
+      senaryo: 'Sabah giriyorsunuz, geceki tüm faturalar otomatik kayıt edilmiş. KDV beyan rakamları hazır, muhasebeci kontrol edip imzalıyor. Bütçe vs gerçekleşme grafiği canlı.' },
+
+    { id: 'efatura', icon: '◇', title: 'e-Fatura (Nilvera)', cat: 'mali', catLabel: 'Mali İşler',
+      desc: 'GİB onaylı Nilvera entegrasyonu. Giden e-fatura, gelen yakalama, e-Arşiv.',
+      detayAciklama: 'Nilvera entegrasyonu ile e-fatura süreçleriniz tamamen otomatize. GİB onaylı altyapı, XML doğrulama ve e-Arşiv desteği ile manuel veri girişi son bulur.',
+      ozellikler: [
+        { ad: 'Nilvera Entegrasyonu', detay: 'Tek tıkla GİB e-fatura kesimi' },
+        { ad: 'XML Doğrulama', detay: 'UBL 2.1 standart kontrolü' },
+        { ad: 'Otomatik Gelen Fatura', detay: 'Tedarikçi e-faturaları otomatik yakalanır' },
+        { ad: 'e-Arşiv', detay: 'Bireysel müşteriler için e-Arşiv fatura' }
+      ],
+      senaryo: 'Tedarikçi e-fatura gönderiyor → sistem yakalıyor → muhasebe modülüne kayıt → muhasebeci görüyor. Hiç manuel giriş yok.' },
+
+    { id: 'crm', icon: '◉', title: 'CRM', cat: 'mali', catLabel: 'Mali İşler',
+      desc: 'Müşteri ilişkileri yönetimi. Müşteri, fırsat, kampanya, segmentasyon.',
+      detayAciklama: 'Kiracı, potansiyel müşteri ve marka iletişimini profesyonel düzeyde yönetin. Pipeline, görüşme notları, kampanya takvimi ve müşteri segmentasyonu ile satış süreçleri 360°.',
+      ozellikler: [
+        { ad: 'Pipeline & Fırsat', detay: 'Satış aşamaları, dönüşüm oranları' },
+        { ad: 'Görüşme Notları', detay: 'Telefon, e-posta, ziyaret kayıtları' },
+        { ad: 'Kampanya Yönetimi', detay: 'AVM içi promosyonlar, indirim takvimi' },
+        { ad: 'Segmentasyon', detay: 'Müşteri grupları, hedeflemeler' }
+      ],
+      senaryo: 'Potansiyel kiracı arıyor, satış temsilcisi tüm görüşme geçmişini görüyor. Hangi kampanyaya ilgi göstermiş, son ne zaman görüşülmüş — anında ekranda.' },
+
+    { id: 'finans', icon: '◯', title: 'Finans ve Bütçe', cat: 'mali', catLabel: 'Mali İşler',
+      desc: 'AVM operasyonel gelir-gider. Bütçe planı, gerçekleşme analizi.',
+      detayAciklama: 'Operasyonel mali takibin hızlı versiyonu. Aylık bütçe planı, gerçekleşme analizi, gider kategorileri ve belge yönetimi. Muhasebe modülünden ayrı, AVM yöneticisinin günlük kullanımı için.',
+      ozellikler: [
+        { ad: 'Aylık & Yıllık Bütçe', detay: 'Departman bazlı bütçe planlama' },
+        { ad: 'Gerçekleşme Analizi', detay: 'Plan vs gerçekleşen karşılaştırması' },
+        { ad: 'Gider Kategorileri', detay: 'Kategori bazlı harcama takibi' },
+        { ad: 'Belge Yönetimi', detay: 'Fatura, dekont, sözleşme arşivi' }
+      ],
+      senaryo: 'AVM müdürü açıyor, bu ay temizlik gideri %15 fazla. Anında detaylara bakıp neden sorgusu için ekibe görev veriyor.' },
+
+    { id: 'magaza_perf', icon: '◐', title: 'Mağaza Performans', cat: 'mali', catLabel: 'Mali İşler',
+      desc: 'Kiracı mağaza ciro, ziyaretçi, memnuniyet. Hedef ve karşılaştırma.',
+      detayAciklama: 'Mağazaların aylık ciro, ziyaretçi, müşteri memnuniyeti takibi. Hedef belirleme, mağazalar arası kıyaslama. Kira pazarlığında ve yer değişikliklerinde temel veri kaynağı.',
+      ozellikler: [
+        { ad: 'Aylık Ciro Bildirimi', detay: 'Kiracılar kendi cirosunu portalden girer' },
+        { ad: 'Ziyaretçi Sayımı', detay: 'Mağaza bazında müşteri trafiği' },
+        { ad: 'Hedef vs Gerçekleşme', detay: 'Performans skorları, trend analizi' },
+        { ad: 'Mağaza Karşılaştırma', detay: 'Kategori içi mağaza sıralaması' }
+      ],
+      senaryo: 'Kiracı portal\'a giriyor, mart cirosunu giriyor. Sistem otomatik kategori ortalamasıyla karşılaştırıp performans skoru veriyor.' },
+
+    { id: 'ik', icon: '◭', title: 'İK Yönetimi', cat: 'ik', catLabel: 'İnsan Kaynakları',
+      desc: 'Tam kapsamlı İK. Özlük, 8 izin türü, bordro, performans, eğitim.',
+      detayAciklama: 'AVM personel yönetiminin tam çözümü. Özlük dosyaları (TC, SGK, banka, belgeler), 8 izin türü (yıllık, mazeret, hastalık, ücretsiz, doğum, babalık, evlilik, ölüm), bordro hazırlama, performans değerlendirme.',
+      ozellikler: [
+        { ad: 'Özlük & Dosya Yönetimi', detay: 'Personel kayıtları, SGK, banka' },
+        { ad: '8 İzin Türü', detay: 'Yıllık, mazeret, hastalık, doğum vb' },
+        { ad: 'Bordro & Performans', detay: 'Maaş hesaplama, değerlendirme' },
+        { ad: 'Eğitim & Devamsızlık', detay: 'Sertifika takibi, devamsızlık raporu' }
+      ],
+      senaryo: 'Personel uygulamadan izin başvurusu yapıyor. Yöneticisi onaylıyor, otomatik İK bordroya yansıyor.' },
+
+    { id: 'personel', icon: '◮', title: 'Personel Yönetimi', cat: 'ik', catLabel: 'İnsan Kaynakları',
+      desc: 'Personel kayıt, vardiya, mesai giriş-çıkış, görev atama.',
+      detayAciklama: 'İK modülünün hafif versiyonu. Küçük ekipler için yeterli: personel kaydı, vardiya planı, mesai giriş-çıkış (QR/parmak izi), görev atama.',
+      ozellikler: [
+        { ad: 'Vardiya Planlama', detay: 'Haftalık/aylık vardiya takvimi' },
+        { ad: 'Mesai Giriş/Çıkış', detay: 'QR kod ile zaman damgası' },
+        { ad: 'Görev Atama', detay: 'Personele iş listesi gönderme' },
+        { ad: 'Devamsızlık', detay: 'Geç kalma, devamsızlık raporu' }
+      ],
+      senaryo: 'Sabah personel QR okutuyor, mesai başladı kaydı düşüyor. Akşam çıkışta tekrar QR, toplam çalışma saati hesaplanıyor.' },
+
+    { id: 'bakim', icon: '⬢', title: 'Bakım & Arıza', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'Teknik bakım ve arıza yönetimi. Bildirim, atama, periyodik plan.',
+      detayAciklama: 'AVM\'nin teknik bakımı. Arıza bildirimi (mağaza, personel, kiracıdan), arıza atama, durum takibi, periyodik bakım planı (klima, asansör, jeneratör), malzeme tüketimi, real-time bildirim.',
+      ozellikler: [
+        { ad: 'Arıza Bildirimi', detay: 'Mağaza/personel/kiracıdan çoklu kaynak' },
+        { ad: 'Atama & Takip', detay: 'Teknisyen ataması, durum güncellemesi' },
+        { ad: 'Periyodik Bakım', detay: 'Klima, asansör, jeneratör planı' },
+        { ad: 'Real-time Bildirim', detay: 'Push notification, e-posta uyarı' }
+      ],
+      senaryo: 'Mağaza klima arızası bildiriyor. Sistem otomatik en yakın teknisyene atıyor. Teknisyen geliyor, fotoğraf çekip "tamamlandı" diyor.' },
+
+    { id: 'dis_servis', icon: '⬡', title: 'Dış Servis', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'Tedarikçi firma servis. Sözleşme, iş emri, malzeme, denetim.',
+      detayAciklama: 'Dış servis firma yönetimi. Servis firmaları kayıt (sözleşme, ücret, puan), iş emri açma, malzeme kullanım, belge ekleme. Asansör bakım firması, klima servis vb.',
+      ozellikler: [
+        { ad: 'Firma Kayıt & Sözleşme', detay: 'Sözleşme süresi, fiyat, puan' },
+        { ad: 'İş Emri Yönetimi', detay: 'Talep, atama, tamamlama' },
+        { ad: 'Malzeme Kullanımı', detay: 'Ürün giriş-çıkış, maliyet' },
+        { ad: 'Denetim Logu', detay: 'Tüm işlemlerin kayıtlı geçmişi' }
+      ],
+      senaryo: 'Asansör arızası → dış servise iş emri açılıyor → firma geliyor, belge yüklüyor → tamamlandı işaretliyor → otomatik faturalanıyor.' },
+
+    { id: 'enerji', icon: '⌬', title: 'Enerji Yönetimi', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'Sayaç bazlı tüketim. Elektrik, su, doğalgaz; fatura ve hedef.',
+      detayAciklama: 'Sayaç bazlı enerji tüketim takibi. Mağaza/AVM elektrik, su, doğalgaz sayaçları, aylık tüketim girişi, birim fiyat hesabı, fatura kaydı, hedef belirleme.',
+      ozellikler: [
+        { ad: 'Sayaç Yönetimi', detay: 'Mağaza/AVM sayaç bazlı kayıt' },
+        { ad: 'Aylık Tüketim', detay: 'Endeks giriş, otomatik tutar hesabı' },
+        { ad: 'Fatura Takibi', detay: 'Tedarikçi faturaları, ödeme durumu' },
+        { ad: 'Hedef Belirleme', detay: 'Kategori bazlı tüketim hedefleri' }
+      ],
+      senaryo: 'Her ay sayaç değerleri giriliyor, sistem otomatik tutar hesaplıyor. Mağaza için kira faturası ile birlikte tüketim faturası kesiliyor.' },
+
+    { id: 'temizlik', icon: '◊', title: 'Temizlik', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'Lokasyon bazlı takip. Nokta, periyot, kontrol listesi, fotoğraf.',
+      detayAciklama: 'Temizlik noktaları (WC, koridor, otopark vb), periyot saat ayarı, görev atama (personel + saat), kontrol listesi, fotoğraf zorunluluğu ile tamamlama. Toplu görev oluşturma.',
+      ozellikler: [
+        { ad: 'Nokta & Periyot', detay: 'Lokasyon tanımı, sıklık ayarı' },
+        { ad: 'Toplu Görev', detay: 'Tüm noktalara tek tıkla görev oluştur' },
+        { ad: 'Fotoğraflı Kontrol', detay: 'Personel temizlik kanıtı yükler' },
+        { ad: 'Denetim Raporu', detay: 'Tamamlanma oranları, gecikmeler' }
+      ],
+      senaryo: 'Sistem her 2 saatte tüm WC\'ler için görev üretiyor. Temizlikçi gidiyor, kontrol listesini işaretliyor, fotoğraf çekiyor.' },
+
+    { id: 'envanter', icon: '◰', title: 'Teknik Envanter', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'Demirbaş envanteri. Kayıt, lokasyon, tahsis, iade, durum.',
+      detayAciklama: 'Demirbaş/teknik ekipman envanteri. Ürün kayıt (marka, model, seri no, barkod, fatura), lokasyon takibi, kişiye tahsis ve iade, durum (aktif/arızalı/hurda).',
+      ozellikler: [
+        { ad: 'Barkodlu Kayıt', detay: 'Marka, model, seri no, barkod' },
+        { ad: 'Tahsis & İade', detay: 'Personele zimmet, geri alım' },
+        { ad: 'Durum Takibi', detay: 'Aktif, arızalı, hurda, yenilenecek' },
+        { ad: 'Lokasyon', detay: 'Hangi alan/oda/kat\'ta olduğu' }
+      ],
+      senaryo: 'IT departmanı yeni laptop alıyor. Sistemde kayıt açılıyor, barkod basılıyor, personele zimmet ediliyor. Çalışan ayrılınca otomatik iade prosedürü.' },
+
+    { id: 'tedarik', icon: '◳', title: 'Tedarik Yönetimi', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'B2B satınalma. Talep, RFQ, sipariş, mal kabul.',
+      detayAciklama: 'Profesyonel satınalma süreci. Tedarikçi firma kaydı, kategori yönetimi, talep oluşturma, RFQ (teklif isteme), tekliflerin karşılaştırılması, sipariş, mal kabul.',
+      ozellikler: [
+        { ad: 'Tedarikçi Yönetimi', detay: 'Firma kayıt, kategori, puanlama' },
+        { ad: 'RFQ Süreci', detay: 'Çoklu firmadan teklif isteme' },
+        { ad: 'Teklif Karşılaştırma', detay: 'Fiyat, vade, kalite skoru' },
+        { ad: 'Sipariş & Mal Kabul', detay: 'PO oluşturma, teslim alma' }
+      ],
+      senaryo: 'Temizlik malzemesi bitiyor → talep açılıyor → 3 firmaya RFQ → en uygun teklif seçiliyor → otomatik PO → mal geliyor, kabul ediliyor.' },
+
+    { id: 'depo', icon: '⬚', title: 'Depo Yönetimi (WMS)', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'Çoklu depo, hücre bazlı lokasyon, lot/seri/SKT, dinamik sayım.',
+      detayAciklama: 'Profesyonel depo yönetim sistemi. Çoklu depo, hücre bazlı lokasyon (koridor → raf → göz), lot/seri/SKT takibi, dinamik sayım, kritik stok uyarısı, barkod desteği.',
+      ozellikler: [
+        { ad: 'Çoklu Depo & Lokasyon', detay: 'Koridor-raf-göz hiyerarşisi' },
+        { ad: 'Lot, Seri, SKT', detay: 'Tedarik kalemleri detaylı takip' },
+        { ad: 'Dinamik Sayım', detay: 'Anlık stok mutabakatı' },
+        { ad: 'Kritik Stok Uyarısı', detay: 'Min stok altına düşünce alarm' }
+      ],
+      senaryo: 'Depo personeli barkod okutuyor, ürün hangi rafa konacak gösteriyor. Çıkışta yine barkod, stok otomatik düşüyor.' },
+
+    { id: 'lojistik', icon: '◍', title: 'Lojistik & Sevkiyat', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'Sevkiyat. Araç, sürücü, rota, çeki listesi, navlun.',
+      detayAciklama: 'Sevkiyat yönetimi. Araç-sürücü takibi (ehliyet, SRC, muayene, sigorta), rota optimizasyonu, sevkiyat oluşturma, paket-kalem detayı, çeki listesi, navlun maliyet.',
+      ozellikler: [
+        { ad: 'Araç & Sürücü Belgeleri', detay: 'Ehliyet, SRC, muayene, sigorta bitişleri' },
+        { ad: 'Rota Optimizasyonu', detay: 'Çoklu durak, en kısa yol hesabı' },
+        { ad: 'Çeki Listesi', detay: 'Paket detayı, taşıma planı' },
+        { ad: 'Navlun Maliyet', detay: 'Yakıt, mesafe, sürücü ücreti' }
+      ],
+      senaryo: 'Sevkiyat planlanıyor → sistem en uygun aracı ve rotayı öneriyor → sürücü mobilden teslim onaylıyor.' },
+
+    { id: 'kiralama', icon: '◙', title: 'Kiralama Yönetimi', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'Mağaza kiralama. Kira artışı, ödeme günü, depozito, yenileme.',
+      detayAciklama: 'Mağaza yer kiralama sözleşmeleri. Kira artış oranları (TÜFE, kontrat), ödeme günü takibi, depozito, aidat, sözleşme başlangıç-bitiş, yenileme uyarıları.',
+      ozellikler: [
+        { ad: 'Kira Artış Takibi', detay: 'TÜFE bağlı otomatik hesap' },
+        { ad: 'Ödeme Günü', detay: 'Vade yaklaştığında uyarı' },
+        { ad: 'Depozito & Aidat', detay: 'Ek ücret kalemleri' },
+        { ad: 'Yenileme Uyarısı', detay: 'Sözleşme bitişi öncesi bildirim' }
+      ],
+      senaryo: 'Kira yenileme 30 gün önce sistem uyarıyor. Yönetici görüşme planlıyor, yeni kira tutarı belirleniyor, sözleşme yenileniyor.' },
+
+    { id: 'planlama', icon: '◭', title: 'Planlama ve Takvim', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'İş planlama. Etkinlik, kategori, tekrar, sorumlu atama.',
+      detayAciklama: 'İş planlama takvimi. Etkinlik/görev oluşturma, kategori bazlı renkli takvim, tekrar (günlük/haftalık/aylık), tüm gün/saatli, sorumlu atama, konum belirtme.',
+      ozellikler: [
+        { ad: 'Kategorili Takvim', detay: 'Renkli, filtrelenebilir görünüm' },
+        { ad: 'Tekrar Eden Etkinlik', detay: 'Günlük/haftalık/aylık otomatik' },
+        { ad: 'Sorumlu Atama', detay: 'Etkinlik için kişi belirleme' },
+        { ad: 'Konum & Saat', detay: 'Detaylı zaman/yer bilgisi' }
+      ],
+      senaryo: 'Yıllık etkinlik takvimi hazırlanıyor (sevgililer günü, ramazan, yılbaşı). Her etkinliğe sorumlu atanıyor, hatırlatıcı kuruluyor.' },
+
+    { id: 'toplanti', icon: '◬', title: 'Online Toplantı', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'Sanal toplantı. Davet, durum takibi, notlar, geçmiş.',
+      detayAciklama: 'Toplantı oluşturma (saat, link, gündem), katılımcı davet ve durum takibi (kabul/red/beklemede), toplantı notları, geçmiş toplantılar arşivi.',
+      ozellikler: [
+        { ad: 'Davet & Onay', detay: 'Çoklu kişi davet, durum görme' },
+        { ad: 'Toplantı Notları', detay: 'Karar ve aksiyon kayıtları' },
+        { ad: 'Geçmiş Arşivi', detay: 'Tüm toplantılar aranabilir' },
+        { ad: 'Zoom/Meet Entegrasyon', detay: 'Tek tık link oluşturma' }
+      ],
+      senaryo: 'Kiracılarla aylık değerlendirme toplantısı. Sistem davet gönderiyor, kim kabul ettiği görünüyor, sonrasında notlar arşivde.' },
+
+    { id: '3d', icon: '⬓', title: '3D Tesis Görünümü', cat: 'operasyon', catLabel: 'Operasyon',
+      desc: 'AVM\'nin 3D modeli. Bakım, arıza, klima üniteleri 3D haritada.',
+      detayAciklama: 'AVM\'nin tam 3 boyutlu modeli. Bakım noktalarını, arızaları, yangın çıkışlarını, klima ünitelerini 3D harita üzerinde gösterir. Yeni başlayan personel oryantasyonu için harika.',
+      ozellikler: [
+        { ad: '3D İnteraktif Harita', detay: 'AVM\'nin tam modeli' },
+        { ad: 'Lokasyon Bazlı', detay: 'Noktaya tıkla detayı gör' },
+        { ad: 'Personel Oryantasyon', detay: 'Yeni başlayanlar için tur' },
+        { ad: 'Acil Durum Planı', detay: 'Yangın çıkışları, tahliye rotaları' }
+      ],
+      senaryo: 'Yeni teknisyen başlıyor, 3D haritadan AVM\'yi inceliyor. Klimaların yerini, kontrol panellerini, depo noktalarını öğreniyor.' },
+
+    { id: 'bi', icon: '⬣', title: 'Business Intelligence', cat: 'analiz', catLabel: 'Analiz',
+      desc: 'Üst düzey analitik. KPI, anomali tespiti, tahminler, dashboardlar.',
+      detayAciklama: 'CEO/Genel Müdür ekranı için. KPI tanımları ve değerleri, anomali tespiti, geleceğe yönelik tahminler (forecasting), hedef takibi, özelleştirilmiş dashboard kartları.',
+      ozellikler: [
+        { ad: 'KPI Yönetimi', detay: 'Özel metrikler tanımlama' },
+        { ad: 'Anomali Tespiti', detay: 'Sapma uyarıları, beklenmedik değişimler' },
+        { ad: 'Forecasting', detay: 'Geçmiş veriden gelecek tahmini' },
+        { ad: 'Özel Dashboard', detay: 'Kart bazlı kişiselleştirme' }
+      ],
+      senaryo: 'CEO sabah açıyor: bu hafta ciro %12 düştü, sistem otomatik nedenleri sıralıyor (3 mağaza performansı, hava durumu, yarıyıl tatili).' },
+
+    { id: 'raporlar', icon: '◆', title: 'Raporlar', cat: 'analiz', catLabel: 'Analiz',
+      desc: 'Standart raporlar. Hazır şablonlar, PDF/Excel export.',
+      detayAciklama: 'Hazır rapor şablonları (aylık satış, gider, doluluk, ziyaretçi), PDF/Excel export, dönemsel karşılaştırmalar. BI\'nın hafif kuzeni.',
+      ozellikler: [
+        { ad: 'Hazır Şablonlar', detay: '20+ rapor türü dahil' },
+        { ad: 'PDF & Excel Export', detay: 'Yönetim sunumları için' },
+        { ad: 'Dönem Karşılaştırma', detay: 'Ay-ay, yıl-yıl analizi' },
+        { ad: 'Özel Filtreler', detay: 'Tarih, kategori, sorumlu bazlı' }
+      ],
+      senaryo: 'Yönetim kurulu toplantısı öncesi rapor çekiliyor. 3 tıkla PDF hazır, sunulabilir.' },
+
+    { id: 'guvenlik', icon: '⬢', title: 'İleri Güvenlik', cat: 'guvenlik', catLabel: 'Güvenlik',
+      desc: 'QR devriye, olay raporu, ziyaretçi takibi, devriye planı.',
+      detayAciklama: 'AVM güvenlik operasyonları. QR kodlu devriye sistemi (güvenliğin nokta nokta dolaşım kanıtı), olay raporu (hırsızlık, kavga, kaza), ziyaretçi kayıt ve takip.',
+      ozellikler: [
+        { ad: 'QR Devriye Sistemi', detay: 'Her noktada QR okutarak doğrulama' },
+        { ad: 'Olay Raporu', detay: 'Hırsızlık, kavga, kaza kayıt' },
+        { ad: 'Ziyaretçi Takibi', detay: 'Giriş-çıkış, kimlik kayıt' },
+        { ad: 'Devriye Planı', detay: 'Vardiyaya göre rota ataması' }
+      ],
+      senaryo: 'Güvenlik personeli her 30 dakikada QR okutuyor. Sistem hangi noktada, ne zaman, kim olduğunu kaydediyor. Vaka olursa anında rapor oluşturuluyor.' },
+
+    { id: 'sozlesme', icon: '◆', title: 'Sözleşmeler', cat: 'hukuk', catLabel: 'Hukuki',
+      desc: 'Tüm hukuki sözleşmeler. Vade uyarıları, belge versiyonlama.',
+      detayAciklama: 'Kiracı sözleşmeleri, tedarikçi sözleşmeleri, personel sözleşmeleri merkezi yönetim. Vade uyarıları, belge versiyonlama, geçmiş takibi. Otomatik bildirim ile yenilenmesi unutulmaz.',
+      ozellikler: [
+        { ad: 'Merkezi Sözleşme', detay: 'Tüm sözleşmeler tek yerde' },
+        { ad: 'Vade Uyarısı', detay: 'Bitiş tarihinden 30/15/7 gün önce' },
+        { ad: 'Versiyonlama', detay: 'Eski sürümler arşivde' },
+        { ad: 'Belge Yönetimi', detay: 'PDF, Word, taraflar bilgileri' }
+      ],
+      senaryo: 'Sözleşme bitişine 30 gün kala sistem uyarıyor. Hukuk birimi inceliyor, gerekirse revize edip yeni versiyon yüklüyor.' },
+
+    { id: 'pano', icon: '◈', title: 'Dijital Pano', cat: 'pazarlama', catLabel: 'Pazarlama',
+      desc: 'Dijital ekran yönetimi. Duyuru, kampanya, öncelik, hedef kitle.',
+      detayAciklama: 'AVM içi dijital ekran yönetimi. Duyuru, kampanya, etkinlik ilanları, kiracılara özel mesajlar, öncelik ve süre yönetimi, hedef kitle seçimi (herkes/mağaza/personel).',
+      ozellikler: [
+        { ad: 'Çoklu Ekran', detay: 'Tüm ekranları merkezi yönet' },
+        { ad: 'Hedef Kitle', detay: 'Herkes / mağaza / personel filtresi' },
+        { ad: 'Öncelik & Süre', detay: 'Önemli mesajlar üstte, otomatik dönüşüm' },
+        { ad: 'Yayın Planı', detay: 'Belirli saatler arası gösterim' }
+      ],
+      senaryo: 'Yeni kampanya başlıyor. Pazarlama 1 görsel hazırlıyor, sistem tüm AVM ekranlarına yayıyor. Saat 18:00-21:00 arası 30 saniyede bir gösteriliyor.' }
+  ],
+
+  // ═══════════════ EN MODÜLLER (kısa - aynı yapı) ═══════════════
+  en: [] // EN doldurulacak, şimdilik TR fallback
+};
+
+// EN listesi şu an boş — TR'den otomatik fallback yapılacak
+// İstersen EN için ayrı içerik üretebiliriz
+
+// ═══════════════ PAKET DETAYLARI ═══════════════
+const packagesData = {
+  tr: {
+    STARTER: {
+      tier: 'Başlangıç', title: 'Starter', slogan: 'İşletme temelleri için doğru başlangıç.',
+      count: 13, icon: '⬡',
+      aciklama: 'AVM operasyonunuza dijital dönüşümle başlayın. Günlük operasyonel ihtiyaçları karşılayan 13 temel modül ile operasyonun temelini kurun. Büyüdükçe Professional veya Enterprise\'a yükseltin.',
+      moduller: ['bakim','personel','temizlik','dis_servis','enerji','planlama','pano','envanter','toplanti','sozlesme','raporlar','3d','finans']
+    },
+    PROFESSIONAL: {
+      tier: 'Profesyonel', title: 'Professional', slogan: 'Operasyonel güç ve büyüme.',
+      count: 18, icon: '⬢',
+      aciklama: 'En popüler paket. Mali işler + CRM + İK + tam operasyonel kapsamla, orta-büyük ölçekli AVM\'ler için ideal. Tüm Starter modülleri + 5 kritik mali işler ve müşteri yönetimi modülü dahil.',
+      moduller: ['bakim','personel','temizlik','dis_servis','enerji','planlama','pano','envanter','toplanti','sozlesme','raporlar','3d','finans','muhasebe','efatura','crm','magaza_perf','kiralama','ik']
+    },
+    ENTERPRISE: {
+      tier: 'Kurumsal', title: 'Enterprise', slogan: 'Sınırsız hakimiyet, tam kontrol.',
+      count: 23, icon: '⬣',
+      aciklama: 'Kurumsal AVM\'ler için tam paket. Business Intelligence, gelişmiş güvenlik (QR devriye), B2B tedarik, WMS depo, lojistik — operasyonun her noktası dijitalleştirilmiş, premium destek dahil.',
+      moduller: ['bakim','personel','temizlik','dis_servis','enerji','planlama','pano','envanter','toplanti','sozlesme','raporlar','3d','finans','muhasebe','efatura','crm','magaza_perf','kiralama','ik','bi','guvenlik','tedarik','depo','lojistik']
+    }
+  }
+};
+
+// ═══════════════ TR/EN ÇEVİRİ ═══════════════
+const i18n = {
+  tr: {
+    'nav.modules': 'Modüller', 'nav.packages': 'Paketler', 'nav.refs': 'Referanslar',
+    'nav.contact': 'İletişim', 'nav.cta': 'Satın Al',
+    'hero.eyebrow': 'Türkiye\'nin Birinci AVM Platformu',
+    'hero.title': 'AVM Operasyonlarında<br><span class="accent">Dijital Dönüşüm</span><br>Zirvesi.',
+    'hero.sub': 'Tek platform, tam kontrol. 24 entegre modül ile <strong style="color:var(--platinum);">MALL OPS</strong> sektörün öncüleri arasına katılın.',
+    'hero.btnPrimary': 'Modülleri Keşfet', 'hero.btnSecondary': 'Hemen Satın Al',
+    'hero.mockTitle': 'Yönetim Panosu', 'hero.mockBadge': 'CANLI',
+    'hero.mockKpi1': 'Mağaza', 'hero.mockKpi2': 'Aylık Ciro', 'hero.mockKpi3': 'Doluluk',
+    'hero.row1': 'Bakım Tamamlandı', 'hero.row2': 'Yeni Kiracı',
+    'refs.title': 'Hedeflediğimiz <em>Türkiye\'nin 30+ büyük AVM\'si</em>',
+    'refs.sub': 'Sektörün öncüleri için tasarlandı',
+    'roles.eyebrow': 'Her Rol için Tasarlandı',
+    'roles.title': 'Tek platform, <em>dört kullanıcı dünyası.</em>',
+    'roles.role1Sub': 'Yönetici', 'roles.role1Title': 'Vendor Paneli',
+    'roles.role1Desc': 'AVM yöneticisi için tam yetki: finansal raporlar, kiracı performansı, bakım takibi ve stratejik karar destek araçları.',
+    'roles.role1F1': 'BI Dashboard & Analitik', 'roles.role1F2': 'Kiracı & Mağaza CRM',
+    'roles.role1F3': 'Sözleşme & Mali İşler', 'roles.role1F4': 'Modül & Yetki Yönetimi',
+    'roles.role2Sub': 'Saha Ekibi', 'roles.role2Title': 'Personel Paneli',
+    'roles.role2Desc': 'Mobil öncelikli arayüz. Saha personeli için QR devriye, arıza bildirimi, görev listesi ve mesai takibi.',
+    'roles.role2F1': 'QR Kod ile Devriye', 'roles.role2F2': 'Görev & Bildirim Takibi',
+    'roles.role2F3': 'Mesai Giriş/Çıkış', 'roles.role2F4': 'Anlık Fotoğraflı Rapor',
+    'roles.role3Sub': 'Mağaza', 'roles.role3Title': 'Kiracı Paneli',
+    'roles.role3Desc': 'Mağaza yetkilileri için sadeleştirilmiş portal. Ciro bildirimi, fatura takibi, AVM duyuruları.',
+    'roles.role3F1': 'Aylık Ciro Bildirimi', 'roles.role3F2': 'Fatura & Tahsilat',
+    'roles.role3F3': 'Performans Karşılaştırma', 'roles.role3F4': 'Online Toplantı',
+    'modules.eyebrow': 'Modül Kataloğu',
+    'modules.title': '24 modül, <em>tek omurga.</em>',
+    'modules.sub': 'Her kart tıklanabilir — detaylı incelemek için modüle dokunun.',
+    'cat.all': 'Tüm Modüller', 'cat.mali': 'Mali İşler', 'cat.ik': 'İnsan Kaynakları',
+    'cat.operasyon': 'Operasyon', 'cat.analiz': 'Analiz', 'cat.guvenlik': 'Güvenlik',
+    'cat.hukuk': 'Hukuki', 'cat.pazarlama': 'Pazarlama',
+    'packages.eyebrow': 'Üyelik Paketleri',
+    'packages.title': 'Hangi seviye <em>size yakışır?</em>',
+    'packages.sub': 'Detayları inceleyin ve ihtiyacınıza uygun paketi satın alın.',
+    'pkg.starterTier': 'Başlangıç', 'pkg.starterSlogan': 'İşletme temelleri için doğru başlangıç.',
+    'pkg.proTier': 'Profesyonel', 'pkg.proSlogan': 'Operasyonel güç ve büyüme.',
+    'pkg.entTier': 'Kurumsal', 'pkg.entSlogan': 'Sınırsız hakimiyet, tam kontrol.',
+    'pkg.modulesInc': 'Modül Dahil', 'pkg.popular': 'En Popüler',
+    'pkg.detail': 'Detaylı İncele', 'pkg.buy': 'Satın Al',
+    'pkg.s1': 'Bakım & Arıza Yönetimi', 'pkg.s2': 'Personel Yönetimi', 'pkg.s3': 'Temizlik Takibi',
+    'pkg.s4': 'Dış Servis & Enerji', 'pkg.s5': 'Planlama & Takvim', 'pkg.s6': 'Dijital Pano',
+    'pkg.s7': 'Teknik Envanter',
+    'pkg.p1': 'Starter\'daki tüm modüller', 'pkg.p2': 'Muhasebe & e-Fatura',
+    'pkg.p3': 'CRM & Müşteri Yönetimi', 'pkg.p4': 'Mağaza Performans',
+    'pkg.p5': 'Kiralama Yönetimi', 'pkg.p6': 'İK Yönetimi', 'pkg.p7': 'Online Toplantı',
+    'pkg.e1': 'Professional\'daki tüm modüller', 'pkg.e2': 'Business Intelligence',
+    'pkg.e3': 'İleri Güvenlik (QR)', 'pkg.e4': 'Tedarik Yönetimi',
+    'pkg.e5': 'Depo Yönetimi (WMS)', 'pkg.e6': 'Lojistik & Sevkiyat',
+    'pkg.e7': 'Tüm Raporlar & Sözleşmeler',
+    'cta.title': 'Platformu <em>kendi gözünüzle</em> görün.',
+    'cta.sub': 'Demo talep edin, uzman ekibimiz 24 saat içinde sizinle iletişime geçsin.',
+    'cta.name': 'AVM / Firma Adınız', 'cta.email': 'E-posta Adresiniz', 'cta.btn': 'Demo Talep Et',
+    'footer.rights': 'Tüm hakları saklıdır.', 'footer.privacy': 'Gizlilik',
+    'footer.terms': 'Kullanım Şartları', 'footer.contact': 'İletişim',
+    'nav.faq': 'SSS',
+    'faq.eyebrow': 'Sıkça Sorulan Sorular',
+    'faq.title': 'Aklınızdaki <em>her soruya cevap.</em>',
+    'faq.sub': 'MALL OPS hakkında en çok merak edilen sorulara cevaplar.',
+    'modal.examineFeatures': 'Öne Çıkan Özellikler', 'modal.useCase': 'Kullanım Senaryosu',
+    'modal.scenarioLabel': 'Bu Modülü Kim, Nasıl Kullanır?',
+    'modal.includedModules': 'Pakette Yer Alan Modüller', 'modal.close': 'Kapat',
+    'modal.buyNow': 'Bu Paketi Satın Al'
+  },
+  en: {
+    'nav.modules': 'Modules', 'nav.packages': 'Packages', 'nav.refs': 'References',
+    'nav.contact': 'Contact', 'nav.cta': 'Buy Now',
+    'hero.eyebrow': 'Türkiye\'s Premier Mall Platform',
+    'hero.title': 'The Pinnacle of<br><span class="accent">Digital Transformation</span><br>in Mall Operations.',
+    'hero.sub': 'One platform, full control. With 24 integrated modules, join industry leaders with <strong style="color:var(--platinum);">MALL OPS</strong>.',
+    'hero.btnPrimary': 'Explore Modules', 'hero.btnSecondary': 'Buy Now',
+    'hero.mockTitle': 'Dashboard', 'hero.mockBadge': 'LIVE',
+    'hero.mockKpi1': 'Stores', 'hero.mockKpi2': 'Monthly Rev', 'hero.mockKpi3': 'Occupancy',
+    'hero.row1': 'Maintenance Done', 'hero.row2': 'New Tenants',
+    'refs.title': 'Targeting <em>Türkiye\'s 30+ major malls</em>',
+    'refs.sub': 'Designed for industry leaders',
+    'roles.eyebrow': 'Designed for Every Role',
+    'roles.title': 'One platform, <em>four user worlds.</em>',
+    'roles.role1Sub': 'Manager', 'roles.role1Title': 'Vendor Panel',
+    'roles.role1Desc': 'Full authority for mall managers: financial reports, tenant performance, maintenance and strategic decision tools.',
+    'roles.role1F1': 'BI Dashboard & Analytics', 'roles.role1F2': 'Tenant & Store CRM',
+    'roles.role1F3': 'Contracts & Financials', 'roles.role1F4': 'Module & Permissions',
+    'roles.role2Sub': 'Field Team', 'roles.role2Title': 'Personnel Panel',
+    'roles.role2Desc': 'Mobile-first interface. QR patrol, issue reporting, task list and time tracking.',
+    'roles.role2F1': 'QR Code Patrol', 'roles.role2F2': 'Task & Alert Tracking',
+    'roles.role2F3': 'Time In/Out', 'roles.role2F4': 'Instant Photo Reports',
+    'roles.role3Sub': 'Store', 'roles.role3Title': 'Tenant Panel',
+    'roles.role3Desc': 'Simplified portal for store managers. Revenue reporting, invoice tracking, mall announcements.',
+    'roles.role3F1': 'Monthly Revenue', 'roles.role3F2': 'Invoice & Collection',
+    'roles.role3F3': 'Performance Comparison', 'roles.role3F4': 'Online Meetings',
+    'modules.eyebrow': 'Module Catalog',
+    'modules.title': '24 modules, <em>one backbone.</em>',
+    'modules.sub': 'Every card is clickable — tap to see detailed view.',
+    'cat.all': 'All Modules', 'cat.mali': 'Financial', 'cat.ik': 'Human Resources',
+    'cat.operasyon': 'Operations', 'cat.analiz': 'Analytics', 'cat.guvenlik': 'Security',
+    'cat.hukuk': 'Legal', 'cat.pazarlama': 'Marketing',
+    'packages.eyebrow': 'Membership Packages',
+    'packages.title': 'Which tier <em>suits you?</em>',
+    'packages.sub': 'Review details and purchase the package that fits your needs.',
+    'pkg.starterTier': 'Starter', 'pkg.starterSlogan': 'The right start for business fundamentals.',
+    'pkg.proTier': 'Professional', 'pkg.proSlogan': 'Operational power and growth.',
+    'pkg.entTier': 'Enterprise', 'pkg.entSlogan': 'Unlimited dominance, full control.',
+    'pkg.modulesInc': 'Modules Included', 'pkg.popular': 'Most Popular',
+    'pkg.detail': 'View Details', 'pkg.buy': 'Buy Now',
+    'pkg.s1': 'Maintenance & Issues', 'pkg.s2': 'Personnel Mgmt', 'pkg.s3': 'Cleaning Tracking',
+    'pkg.s4': 'External Service & Energy', 'pkg.s5': 'Planning & Calendar', 'pkg.s6': 'Digital Signage',
+    'pkg.s7': 'Technical Inventory',
+    'pkg.p1': 'All Starter modules', 'pkg.p2': 'Accounting & e-Invoice',
+    'pkg.p3': 'CRM & Customer Mgmt', 'pkg.p4': 'Store Performance',
+    'pkg.p5': 'Leasing Mgmt', 'pkg.p6': 'HR Management', 'pkg.p7': 'Online Meeting',
+    'pkg.e1': 'All Professional modules', 'pkg.e2': 'Business Intelligence',
+    'pkg.e3': 'Advanced Security (QR)', 'pkg.e4': 'Procurement Mgmt',
+    'pkg.e5': 'Warehouse (WMS)', 'pkg.e6': 'Logistics & Shipping',
+    'pkg.e7': 'All Reports & Contracts',
+    'cta.title': 'See the platform <em>with your own eyes</em>.',
+    'cta.sub': 'Request a demo, our team will contact you within 24 hours.',
+    'cta.name': 'Mall / Company Name', 'cta.email': 'Email Address', 'cta.btn': 'Request Demo',
+    'footer.rights': 'All rights reserved.', 'footer.privacy': 'Privacy',
+    'footer.terms': 'Terms', 'footer.contact': 'Contact',
+    'nav.faq': 'FAQ',
+    'faq.eyebrow': 'Frequently Asked Questions',
+    'faq.title': 'Answers to <em>every question on your mind.</em>',
+    'faq.sub': 'Answers to the most frequently asked questions about MALL OPS.',
+    'modal.examineFeatures': 'Key Features', 'modal.useCase': 'Use Case',
+    'modal.scenarioLabel': 'Who Uses This Module and How?',
+    'modal.includedModules': 'Modules Included in This Package', 'modal.close': 'Close',
+    'modal.buyNow': 'Buy This Package'
+  }
+};
+
+// ═══════════════ STATE ═══════════════
+let currentLang = 'tr';
+let currentFilter = 'hepsi';
+
+// ═══════════════ LANG SWITCHER ═══════════════
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('htmlRoot').lang = lang;
+  document.getElementById('btnTR').classList.toggle('active', lang === 'tr');
+  document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (i18n[lang][key]) el.textContent = i18n[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.dataset.i18nHtml;
+    if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    if (i18n[lang][key]) el.placeholder = i18n[lang][key];
+  });
+
+  renderModules(currentFilter);
+  if (typeof renderFaq === "function") renderFaq();
+
+}
+
+// ═══════════════ MODÜL RENDER ═══════════════
+function getModules() {
+  // EN için TR'ye fallback (EN içerik henüz yazılmadı)
+  return modulesData.tr;
+}
+
+function renderModules(filter = 'hepsi') {
+  currentFilter = filter;
+  const grid = document.getElementById('modulesGrid');
+  grid.innerHTML = '';
+  const list = getModules();
+  const filtered = filter === 'hepsi' ? list : list.filter(m => m.cat === filter);
+
+  filtered.forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'module-card';
+    card.style.animation = `fadeUp 0.5s ${i * 0.04}s var(--easing) both`;
+    card.onclick = () => openModuleModal(m.id);
+    card.innerHTML = `
+      <div class="module-header">
+        <div class="module-icon">${m.icon}</div>
+        <div class="module-title-block">
+          <div class="module-title">${m.title}</div>
+          <div class="module-category">${m.catLabel}</div>
+        </div>
+      </div>
+      <p class="module-desc">${m.desc}</p>
+      <div class="module-detail-btn">${currentLang === 'tr' ? 'Detaylı İncele' : 'View Details'} →</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+renderModules('hepsi');
+
+document.querySelectorAll('#catCategories li').forEach(li => {
+  li.addEventListener('click', () => {
+    document.querySelectorAll('#catCategories li').forEach(x => x.classList.remove('active'));
+    li.classList.add('active');
+    renderModules(li.dataset.cat);
+  });
+});
+
+// ═══════════════ MODÜL DETAY MODAL ═══════════════
+function openModuleModal(id) {
+  const m = getModules().find(x => x.id === id);
+  if (!m) return;
+  const t = i18n[currentLang];
+
+  document.getElementById('moduleModalContent').innerHTML = `
+    <div class="modal-header">
+      <div class="modal-header-content">
+        <div class="modal-icon">${m.icon}</div>
+        <div>
+          <div class="modal-eyebrow">${m.catLabel}</div>
+          <h2 class="modal-title">${m.title}</h2>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('moduleModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <p>${m.detayAciklama}</p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">${t['modal.examineFeatures']}</div>
+        <div class="modal-feature-grid">
+          ${m.ozellikler.map(o => `
+            <div class="modal-feature">
+              <div class="modal-feature-icon">◆</div>
+              <div class="modal-feature-text"><strong>${o.ad}</strong>${o.detay}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="scenario-box">
+          <div class="scenario-label">${t['modal.scenarioLabel']}</div>
+          <p>"${m.senaryo}"</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('moduleModal')">${t['modal.close']}</button>
+      <button class="btn btn-primary" onclick="closeModal('moduleModal'); document.getElementById('packages').scrollIntoView({behavior:'smooth'});">${currentLang === 'tr' ? 'Paketleri Gör' : 'View Packages'} →</button>
+    </div>
+  `;
+  document.getElementById('moduleModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// ═══════════════ SCROLL REVEAL ═══════════════
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+window.addEventListener('scroll', () => {
+  const n = document.querySelector('.nav');
+  n.style.background = window.pageYOffset > 80 ? 'rgba(5,11,26,.92)' : 'rgba(5,11,26,.65)';
+});
+
+// ═══════════════ ESC ile MODAL KAPAT ═══════════════
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    ['moduleModal', 'packageModal', 'purchaseModal', 'successModal', 'contactModal'].forEach(closeModal);
+  }
+});
+
+// ═══════════════════════════════════════════════════════════════
+// MALL OPS - BÖLÜM 3/3: PAKET DETAY + SATIN ALMA AKIŞI
+// part2 dosyasının sonundaki placeholder fonksiyonlarını
+// AŞAĞIDAKİLERİ İLE DEĞİŞTİR
+// ═══════════════════════════════════════════════════════════════
+
+// ═══════════════ PAKET DETAY MODAL ═══════════════
+function openPackageModal(pkgKey) {
+  const pkg = packagesData.tr[pkgKey];
+  if (!pkg) return;
+  const t = i18n[currentLang];
+  const allModules = getModules();
+  const includedModules = pkg.moduller.map(id => allModules.find(m => m.id === id)).filter(Boolean);
+
+  document.getElementById('packageModalContent').innerHTML = `
+    <div class="modal-header">
+      <div class="modal-header-content">
+        <div class="modal-icon" style="font-size:32px;">${pkg.icon}</div>
+        <div>
+          <div class="modal-eyebrow">${pkg.tier}</div>
+          <h2 class="modal-title" style="font-size:32px;">${pkg.title}</h2>
+          <div style="font-family:'Playfair Display',serif;font-style:italic;color:var(--platinum);font-size:14px;margin-top:6px;">${pkg.slogan}</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('packageModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <p>${pkg.aciklama}</p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">${t['modal.includedModules']} (${pkg.count})</div>
+        <div class="pkg-modules-list">
+          ${includedModules.map(m => `
+            <div class="pkg-module-item" onclick="closeModal('packageModal'); setTimeout(() => openModuleModal('${m.id}'), 300)" style="cursor:pointer;">
+              <div class="pkg-module-item-icon">${m.icon}</div>
+              <div class="pkg-module-item-text">${m.title}</div>
+            </div>
+          `).join('')}
+        </div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:14px;font-style:italic;">${currentLang === 'tr' ? 'Modül üzerine tıklayarak detayını inceleyebilirsiniz.' : 'Click any module to see its details.'}</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('packageModal')">${t['modal.close']}</button>
+      <button class="btn btn-primary" onclick="closeModal('packageModal'); setTimeout(() => openPurchaseModal('${pkgKey}'), 300);">${t['modal.buyNow']} →</button>
+    </div>
+  `;
+  document.getElementById('packageModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+// ═══════════════ SATIN ALMA MODAL ═══════════════
+function openPurchaseModal(pkgKey) {
+  const pkg = packagesData.tr[pkgKey];
+  if (!pkg) return;
+  const isEN = currentLang === 'en';
+
+  // IBAN - bunu kendine göre değiştir
+  const IBAN_BILGI = {
+    banka: 'Garanti BBVA',
+    sahibi: 'MALL OPS Bilişim Hizmetleri A.Ş.',
+    iban: 'TR12 0006 2000 0000 0000 1234 56'
+  };
+
+  document.getElementById('purchaseModalContent').innerHTML = `
+    <div class="modal-header">
+      <div class="modal-header-content">
+        <div class="modal-icon">${pkg.icon}</div>
+        <div>
+          <div class="modal-eyebrow">${isEN ? 'Purchase' : 'Satın Alma'}</div>
+          <h2 class="modal-title">${pkg.title} ${isEN ? 'Package' : 'Paketi'}</h2>
+          <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">${pkg.count} ${isEN ? 'modules included' : 'modül dahil'}</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('purchaseModal')">×</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- ADIM 1: IBAN -->
+      <div class="modal-section">
+        <div class="modal-section-title">${isEN ? '1. Payment Information' : '1. Ödeme Bilgileri'}</div>
+        <div class="iban-box">
+          <div class="iban-label">${isEN ? 'BANK TRANSFER (IBAN)' : 'HAVALE / EFT IBAN'}</div>
+          <div style="font-size:13px;color:var(--text-primary);margin-bottom:8px;"><strong>${IBAN_BILGI.banka}</strong></div>
+          <div class="iban-value" id="ibanValue">${IBAN_BILGI.iban}</div>
+          <div class="iban-info">
+            <strong style="color:var(--text-primary);">${isEN ? 'Account Holder' : 'Hesap Sahibi'}:</strong> ${IBAN_BILGI.sahibi}<br>
+            ${isEN ? 'Please write your mall name in the transfer description.' : 'Açıklama kısmına AVM adınızı yazınız.'}
+          </div>
+          <span class="iban-copy" onclick="copyIban()" id="ibanCopyBtn">📋 ${isEN ? 'Copy IBAN' : 'IBAN’ı Kopyala'}</span>
+        </div>
+      </div>
+
+      <!-- ADIM 2: AVM Bilgileri -->
+      <form id="purchaseForm" onsubmit="submitPurchase(event, '${pkgKey}')">
+        <div class="modal-section">
+          <div class="modal-section-title">${isEN ? '2. Mall / Company Info' : '2. AVM / Firma Bilgileri'}</div>
+          <div class="form-group">
+            <label class="form-label">${isEN ? 'Mall / Company Name' : 'AVM / Firma Adı'} <span class="required">*</span></label>
+            <input type="text" class="form-input" name="avmAdi" required placeholder="${isEN ? 'e.g. Forum Mall' : 'Örn: Forum AVM'}" />
+          </div>
+          <div class="form-row">
+            <div>
+              <label class="form-label">${isEN ? 'Tax Office' : 'Vergi Dairesi'} <span class="required">*</span></label>
+              <input type="text" class="form-input" name="vergiDairesi" required />
+            </div>
+            <div>
+              <label class="form-label">${isEN ? 'Tax Number' : 'Vergi Numarası'} <span class="required">*</span></label>
+              <input type="text" class="form-input" name="vergiNo" required pattern="[0-9]{10,11}" maxlength="11" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">${isEN ? 'Mall Address' : 'AVM Adresi'} <span class="required">*</span></label>
+            <textarea class="form-textarea" name="adres" required></textarea>
+          </div>
+        </div>
+
+        <!-- ADIM 3: Yetkili -->
+        <div class="modal-section">
+          <div class="modal-section-title">${isEN ? '3. Contact Person' : '3. Yetkili Kişi Bilgileri'}</div>
+          <div class="form-row">
+            <div>
+              <label class="form-label">${isEN ? 'Name & Surname' : 'Ad Soyad'} <span class="required">*</span></label>
+              <input type="text" class="form-input" name="yetkiliAd" required />
+            </div>
+            <div>
+              <label class="form-label">${isEN ? 'Title' : 'Unvan'}</label>
+              <input type="text" class="form-input" name="yetkiliUnvan" placeholder="${isEN ? 'e.g. Mall Manager' : 'Örn: AVM Müdürü'}" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label class="form-label">${isEN ? 'Email' : 'E-posta'} <span class="required">*</span></label>
+              <input type="email" class="form-input" name="email" required placeholder="${isEN ? 'Login credentials will be sent here' : 'Giriş bilgileri buraya gelecek'}" />
+            </div>
+            <div>
+              <label class="form-label">${isEN ? 'Phone' : 'Telefon'} <span class="required">*</span></label>
+              <input type="tel" class="form-input" name="telefon" required placeholder="05XX XXX XX XX" />
+            </div>
+          </div>
+        </div>
+
+        <!-- ADIM 4: Dekont Yükle -->
+        <div class="modal-section">
+          <div class="modal-section-title">${isEN ? '4. Upload Receipt' : '4. Dekont Yükleme'}</div>
+          <label class="file-upload" id="fileLabel">
+            <input type="file" id="dekontFile" name="dekont" accept=".pdf,.png,.jpg,.jpeg" required onchange="handleFileSelect(this)" />
+            <div class="file-upload-icon">📄</div>
+            <div class="file-upload-text" id="fileText">${isEN ? 'Click to upload receipt' : 'Dekont yüklemek için tıklayın'}</div>
+            <div class="file-upload-sub">${isEN ? 'PDF, PNG, JPG • Max 5MB' : 'PDF, PNG, JPG • Max 5MB'}</div>
+          </label>
+          <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;line-height:1.5;">
+            ⚠️ ${isEN ? 'After payment, upload the bank receipt. Our team will verify and your login credentials will be sent to your email within 24 hours.' : 'Ödemeyi yaptıktan sonra dekontunuzu yükleyin. Ekibimiz dogrulayacak ve giriş bilgileriniz 24 saat içinde e-postanıza gelecek.'}
+          </p>
+        </div>
+
+        <!-- ADIM 5: Notlar -->
+        <div class="modal-section">
+          <label class="form-label">${isEN ? 'Notes (optional)' : 'Notlar (isteğe bağlı)'}</label>
+          <textarea class="form-textarea" name="notlar" placeholder="${isEN ? 'Any special requests...' : 'Özel istekleriniz...'}"></textarea>
+        </div>
+
+        <div style="background:rgba(100,255,218,.05);border:1px solid rgba(100,255,218,.2);border-radius:10px;padding:14px 18px;margin-top:8px;">
+          <div style="font-size:12px;color:var(--green);font-weight:600;margin-bottom:6px;">✓ ${isEN ? 'After Approval' : 'Onay Sonrası'}</div>
+          <div style="font-size:12.5px;color:var(--text-primary);line-height:1.6;">
+            ${isEN
+              ? '• Your dedicated mall account will be automatically created<br>• <strong>' + pkg.count + ' modules</strong> will be activated<br>• Vendor login URL + password will be emailed'
+              : '• AVM’inize özel hesabınız otomatik kurulacak<br>• <strong>' + pkg.count + ' modül</strong> aktive edilecek<br>• Vendor giriş linki + şifre e-postanıza gönderilecek'}
+          </div>
+        </div>
+
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('purchaseModal')">${isEN ? 'Cancel' : 'İptal'}</button>
+      <button class="btn btn-primary" onclick="document.getElementById('purchaseForm').requestSubmit()">${isEN ? 'Submit for Approval' : 'Onaya Gönder'} →</button>
+    </div>
+  `;
+  document.getElementById('purchaseModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+// IBAN kopyala
+function copyIban() {
+  const iban = document.getElementById('ibanValue').textContent.replace(/\s/g, '');
+  navigator.clipboard.writeText(iban).then(() => {
+    const btn = document.getElementById('ibanCopyBtn');
+    const original = btn.innerHTML;
+    btn.innerHTML = '✓ ' + (currentLang === 'tr' ? 'Kopyalandı!' : 'Copied!');
+    setTimeout(() => { btn.innerHTML = original; }, 2000);
+  });
+}
+
+// Dosya seçildi
+function handleFileSelect(input) {
+  const label = document.getElementById('fileLabel');
+  const text = document.getElementById('fileText');
+  if (input.files && input.files[0]) {
+    const f = input.files[0];
+    if (f.size > 5 * 1024 * 1024) {
+      alert(currentLang === 'tr' ? 'Dosya 5MB\'den büyük olamaz!' : 'File cannot exceed 5MB!');
+      input.value = '';
+      return;
+    }
+    text.innerHTML = `<span class="file-selected">✓ ${f.name}</span>`;
+    text.style.color = 'var(--green)';
+    label.style.borderColor = 'var(--green)';
+  }
+}
+
+// Satın alma formunu gönder
+async function submitPurchase(event, pkgKey) {
+  event.preventDefault();
+  const form = event.target;
+  const formData = new FormData(form);
+  formData.append('paket', pkgKey);
+  formData.append('dil', currentLang);
+
+  // Submit butonunu disable et
+  const btn = document.querySelector('#purchaseModal .btn-primary');
+  const originalText = btn.innerHTML;
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  btn.innerHTML = currentLang === 'tr' ? 'Gönderiliyor...' : 'Submitting...';
+
+  try {
+    // Backend endpoint'ine gönder
+    // PRODUCTION: bu URL'i kendine göre değiştir
+    const API_URL = 'https://api.mallops.pro/web-satinalma';
+
+    // Eğer backend hazır değilse, geliştirme için aşağıyı yorum satırı yap
+    // ve doğrudan başarılı modalı göster:
+
+    // === Production: Gerçek API çağrısı ===
+    /*
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      body: formData
+    });
+    if (!response.ok) throw new Error('API hatası');
+    const result = await response.json();
+    */
+
+    // === Geliştirme: 2 saniye bekle, sonra başarılı göster ===
+    await new Promise(r => setTimeout(r, 1500));
+
+    // Başarılı modal göster
+    closeModal('purchaseModal');
+    setTimeout(() => openSuccessModal(pkgKey, formData.get('email')), 300);
+
+  } catch (err) {
+    alert(currentLang === 'tr'
+      ? 'Bir hata oluştu. Lütfen tekrar deneyin veya bizimle iletişime geçin.'
+      : 'An error occurred. Please try again or contact us.');
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.innerHTML = originalText;
+  }
+}
+
+// ═══════════════ BAŞARILI MODAL ═══════════════
+function openSuccessModal(pkgKey, email) {
+  const isEN = currentLang === 'en';
+  const pkg = packagesData.tr[pkgKey];
+
+  document.getElementById('successModalContent').innerHTML = `
+    <div class="modal-body" style="padding:60px 40px;text-align:center;">
+      <div class="success-icon">✓</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:32px;color:var(--text-bright);margin-bottom:14px;letter-spacing:-.01em;">
+        ${isEN ? 'Request Received!' : 'Talebiniz Alındı!'}
+      </h2>
+      <p style="font-size:15px;color:var(--text-primary);line-height:1.75;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;">
+        ${isEN
+          ? `Thank you! Your <strong style="color:var(--platinum);">${pkg.title}</strong> package purchase request has been submitted to our admin team.`
+          : `Teşekkürler! <strong style="color:var(--platinum);">${pkg.title}</strong> paket satın alma talebiniz admin onayına iletildi.`}
+      </p>
+
+      <div style="background:linear-gradient(135deg,rgba(100,255,218,.06),rgba(100,255,218,.02));border:1px solid rgba(100,255,218,.2);border-radius:12px;padding:24px;margin-bottom:24px;text-align:left;max-width:520px;margin-left:auto;margin-right:auto;">
+        <div style="font-size:11px;color:var(--green);letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin-bottom:14px;">
+          ${isEN ? '⏱ Next Steps' : '⏱ Sıradaki Adımlar'}
+        </div>
+        <div style="font-size:13.5px;color:var(--text-primary);line-height:1.85;">
+          <div style="margin-bottom:10px;"><strong style="color:var(--platinum);">1.</strong> ${isEN ? 'Our admin team verifies your payment receipt' : 'Admin ekibimiz dekontunuzu doğrular'}</div>
+          <div style="margin-bottom:10px;"><strong style="color:var(--platinum);">2.</strong> ${isEN ? 'Your dedicated mall account is auto-created' : 'AVM’inize özel hesap otomatik kurulur'}</div>
+          <div style="margin-bottom:10px;"><strong style="color:var(--platinum);">3.</strong> ${isEN ? `<strong>${pkg.count} modules</strong> are activated for your mall` : `<strong>${pkg.count} modül</strong> AVM’iniz için aktive edilir`}</div>
+          <div><strong style="color:var(--platinum);">4.</strong> ${isEN ? 'Login URL + password sent to:' : 'Giriş linki + şifre şu adrese gönderilir:'} <strong style="color:var(--green);">${email}</strong></div>
+        </div>
+      </div>
+
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">
+        ${isEN
+          ? 'Approval usually takes 4–24 hours during business hours. Check your spam folder if you don’t see our email.'
+          : 'Onay genellikle 4–24 saat içinde tamamlanır (mesai saatlerinde). E-posta gelmezse spam klasörünü kontrol edin.'}
+      </div>
+
+      <button class="btn btn-primary" onclick="closeModal('successModal')" style="margin-top:32px;">
+        ${isEN ? 'Close' : 'Tamam, Kapat'}
+      </button>
+    </div>
+  `;
+  document.getElementById('successModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+
+
+// ═══════════════ SSS DATA ═══════════════
+const faqData = {
+  tr: [
+    { q: 'MALL OPS\'a abone olduktan sonra hesabım ne zaman aktive olur?',
+      a: 'Dekontunuzu yükledikten sonra admin ekibimiz ödemenizi doğrular. Bu süreç <strong>genellikle 4-24 saat</strong> içinde tamamlanır (mesai saatlerinde daha hızlı). Onay sonrası AVM\'inize özel hesap otomatik kurulur, vendor giriş linki + şifre e-postanıza gönderilir.' },
+    { q: 'Sözleşmeyle bağlı kalmak zorunda mıyım? İptal etmek istersem ne olur?',
+      a: '<strong>Hayır, hiçbir uzun dönem taahhüt yok.</strong> Aylık ödeme ile çalışıyoruz. Dilediğiniz zaman aboneliği iptal edebilirsiniz. İptal sonrası mevcut dönem sonuna kadar sistemi kullanmaya devam edersiniz, veri export imkanı sağlanır.' },
+    { q: '24 modülün hepsini birden mi almam gerekiyor? Sadece bazılarını alabilir miyim?',
+      a: '3 farklı paket sunuyoruz: <strong>Starter (13 modül), Professional (18 modül), Enterprise (23 modül).</strong> Paket seçimi yaparsınız, dilediğiniz zaman üst pakete geçebilirsiniz. Sadece ihtiyacınız olan modülleri seçemezsiniz; paket bazlı satıyoruz çünkü modüller birbirine entegre çalışır.' },
+    { q: 'Verilerim güvende mi? Diğer AVM\'ler benim verilerimi görebilir mi?',
+      a: '<strong>Kesinlikle hayır.</strong> Multi-tenant izolasyon mimarisi kullanıyoruz: her AVM\'nin verisi tamamen ayrı, başka AVM ekibi sizin kayıtlarınıza erişemez. 69+ güvenlik açığı kapatılmış, tüm endpoint\'lerde tenant izolasyonu test edilmiş profesyonel altyapı.' },
+    { q: 'Mevcut muhasebe / İK / CRM sistemlerimle entegre olabilir misiniz?',
+      a: 'e-Fatura için <strong>Nilvera (GİB onaylı)</strong> entegrasyonu hazır. Diğer sistemler için Enterprise paket alan müşterilerimize özel API entegrasyonları geliştiriyoruz. Detay için satış ekibimize ulaşın: <strong>satis@mallops.pro</strong>' },
+    { q: 'Personelime nasıl eğitim verirsiniz? Sistemi öğrenmek zor mu?',
+      a: 'Onboarding sürecinde ekibinize <strong>ücretsiz eğitim</strong> veriyoruz. Sistem zaten kullanıcı dostu tasarlandı, ekrandaki tooltip\'ler ve "Tanıtım Turu" özelliği ile yeni kullanıcılar 30 dakikada işin temelini öğrenir. Ayrıca video kütüphanesi + 7/24 destek hattı mevcut.' },
+    { q: 'Mobil uygulamanız var mı? Telefondan kullanılabiliyor mu?',
+      a: 'Sistem <strong>tamamen mobil uyumlu (responsive)</strong>. Tarayıcıdan telefonunuza ekleyerek PWA olarak çalıştırabilirsiniz - app store\'a gerek yok. Saha personeli için QR devriye, arıza bildirimi, mesai giriş-çıkış mobil öncelikli tasarlandı.' },
+    { q: 'Kaç kullanıcı ekleyebilirim? Personel sayısı limiti var mı?',
+      a: '<strong>Sınırsız kullanıcı.</strong> AVM\'inizdeki tüm personeli ekleyebilirsiniz - yönetici, saha ekibi, kiracı temsilcileri. Her kullanıcı kendi rolüne göre özelleşmiş arayüz görür. Kullanıcı sayısı bazlı ek ücret yok.' },
+    { q: 'Verilerim Türkiye\'de mi saklanıyor? KVKK uyumlu musunuz?',
+      a: 'Evet, sunucularımız <strong>Türkiye\'de</strong> bulunuyor. KVKK ve GDPR uyumlu altyapı. VERBİS kaydımız var. Detaylı veri işleme aydınlatma metni için Gizlilik Politikası sayfamızı inceleyebilirsiniz. Hassas veriler (TC, SGK) şifrelenmiş şekilde saklanır.' },
+    { q: 'Demo görmek için ne yapmalıyım? Ücretsiz mi?',
+      a: 'Tabii ki ücretsiz! İletişim sayfamızdan demo talep edin, <strong>24 saat içinde</strong> uzman ekibimiz sizinle iletişime geçer. 30-45 dakikalık canlı demo seansında AVM\'inize uygun paketi ve modülleri birlikte değerlendiririz. Taahhüt gerekmez.' }
+  ],
+  en: [
+    { q: 'When does my account get activated after subscribing to MALL OPS?',
+      a: 'After uploading your payment receipt, our admin team verifies your payment. This process usually completes within <strong>4-24 hours</strong> (faster during business hours). Upon approval, your dedicated mall account is auto-created and login credentials are sent to your email.' },
+    { q: 'Am I locked into a contract? What if I want to cancel?',
+      a: '<strong>No long-term commitment.</strong> We work on monthly billing. You can cancel anytime. After cancellation, you can use the system until the end of your current period, and data export is provided.' },
+    { q: 'Do I have to buy all 24 modules? Can I select only specific ones?',
+      a: 'We offer 3 packages: <strong>Starter (13 modules), Professional (18), Enterprise (23).</strong> You choose a package and can upgrade anytime. We don\'t sell modules individually because they\'re designed to work together as an integrated platform.' },
+    { q: 'Is my data secure? Can other malls see my information?',
+      a: '<strong>Absolutely not.</strong> We use multi-tenant isolation architecture: each mall\'s data is completely separated. 69+ security vulnerabilities have been patched, and tenant isolation is tested across all endpoints.' },
+    { q: 'Can you integrate with my existing accounting / HR / CRM systems?',
+      a: 'For e-Invoice, we have <strong>Nilvera (GIB approved)</strong> integration ready. For Enterprise customers, we develop custom API integrations. Contact our sales team: <strong>satis@mallops.pro</strong>' },
+    { q: 'How do you train my staff? Is the system difficult to learn?',
+      a: 'During onboarding, we provide <strong>free training</strong> to your team. The system is designed user-friendly; tooltips and "Tour" feature help new users learn the basics in 30 minutes. Video library + 24/7 support are available.' },
+    { q: 'Do you have a mobile app? Can it be used from a phone?',
+      a: 'The system is <strong>fully mobile responsive</strong>. You can add it as PWA from your browser - no app store needed. Field staff features (QR patrol, issue reporting, time tracking) are mobile-first designed.' },
+    { q: 'How many users can I add? Is there a personnel limit?',
+      a: '<strong>Unlimited users.</strong> Add all your mall staff - managers, field teams, tenant representatives. Each user gets a role-specific interface. No per-user pricing.' },
+    { q: 'Is my data stored in Türkiye? Are you KVKK compliant?',
+      a: 'Yes, our servers are in <strong>Türkiye</strong>. KVKK and GDPR compliant infrastructure. VERBIS registered. Detailed data processing info is in our Privacy Policy. Sensitive data (ID numbers, social security) is encrypted.' },
+    { q: 'What do I need to do to see a demo? Is it free?',
+      a: 'Of course it\'s free! Request a demo from our contact page, our expert team will reach out within <strong>24 hours</strong>. A 30-45 minute live demo session evaluates the right package and modules for your mall. No commitment required.' }
+  ]
+};
+
+// FAQ Render
+function renderFaq() {
+  const grid = document.getElementById('faqGrid');
+  if (!grid) return;
+  const list = faqData[currentLang] || faqData.tr;
+  grid.innerHTML = '';
+  list.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'faq-item';
+    div.innerHTML = `
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-q-num">${String(idx+1).padStart(2,'0')}</span>
+        <span class="faq-q-text">${item.q}</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-inner">${item.a}</div></div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  // Diger acik olanlari kapat (akkordeon mantigi)
+  document.querySelectorAll('.faq-item.open').forEach(x => x.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+renderFaq();
+
+// ═══════════════ İLETIŞIM MODAL ═══════════════
+function openContactModal() {
+  const isEN = currentLang === 'en';
+  document.getElementById('contactModalContent').innerHTML = `
+    <div class="modal-header">
+      <div class="modal-header-content">
+        <div class="modal-icon">✉</div>
+        <div>
+          <div class="modal-eyebrow">${isEN ? 'Get in Touch' : 'Bize Ulaşın'}</div>
+          <h2 class="modal-title">${isEN ? 'Contact MALL OPS' : 'MALL OPS İletişim'}</h2>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('contactModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:24px;">${isEN ? 'Our experts are ready to answer your questions. Reach out via any channel below or fill the form for a tailored demo.' : 'Uzman ekibimiz sorularınızı yanıtlamaya hazır. Aşağıdaki kanallardan bize ulaşın veya kişisel demo için form doldurun.'}</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div class="contact-card-label">${isEN ? 'Phone (Sales)' : 'Satış Hattı'}</div>
+          <div class="contact-card-value"><a href="tel:+908502000000">+90 850 200 00 00</a></div>
+          <div class="contact-card-sub">${isEN ? 'Mon-Fri 09:00-18:00' : 'Hafta içi 09:00-18:00'}</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🛟</div>
+          <div class="contact-card-label">${isEN ? 'Support' : 'Destek Hattı'}</div>
+          <div class="contact-card-value"><a href="tel:+908502000001">+90 850 200 00 01</a></div>
+          <div class="contact-card-sub">${isEN ? '24/7 Technical Support' : '7/24 Teknik Destek'}</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📧</div>
+          <div class="contact-card-label">${isEN ? 'Sales Email' : 'Satış E-posta'}</div>
+          <div class="contact-card-value"><a href="mailto:satis@mallops.pro">satis@mallops.pro</a></div>
+          <div class="contact-card-sub">${isEN ? 'Replies within 24h' : '24 saat içinde dönüş'}</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">💬</div>
+          <div class="contact-card-label">${isEN ? 'Support Email' : 'Destek E-posta'}</div>
+          <div class="contact-card-value"><a href="mailto:destek@mallops.pro">destek@mallops.pro</a></div>
+          <div class="contact-card-sub">${isEN ? 'For active customers' : 'Aktif müşteriler için'}</div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">${isEN ? 'Office Address' : 'Ofis Adresi'}</div>
+        <div class="iban-box" style="background:rgba(226,232,240,.04);border-color:rgba(226,232,240,.15);">
+          <div style="font-size:14px;color:var(--text-bright);font-weight:600;margin-bottom:6px;">${isEN ? 'MALL OPS Information Services Inc.' : 'MALL OPS Bilişim Hizmetleri A.Ş.'}</div>
+          <div style="font-size:13px;color:var(--text-primary);line-height:1.7;">
+            Maslak Mah. Büyükdere Cad. No:255<br>
+            Sarıyer / İstanbul / Türkiye
+          </div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:12px;letter-spacing:.1em;text-transform:uppercase;">
+            ${isEN ? 'Working Hours' : 'Çalışma Saatleri'}: ${isEN ? 'Mon-Fri 09:00-18:00' : 'Hafta içi 09:00-18:00'}
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">${isEN ? 'Quick Message' : 'Hızlı Mesaj'}</div>
+        <form onsubmit="event.preventDefault(); alert(currentLang === 'tr' ? 'Mesajınız alındı! En kısa sürede dönüş yapacağız.' : 'Message received! We will get back to you soon.'); closeModal('contactModal');">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">${isEN ? 'Your Name' : 'Adınız Soyadınız'} <span class="required">*</span></label>
+              <input type="text" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">${isEN ? 'Email' : 'E-posta'} <span class="required">*</span></label>
+              <input type="email" class="form-input" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">${isEN ? 'Company / Mall' : 'Şirket / AVM'}</label>
+              <input type="text" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">${isEN ? 'Phone' : 'Telefon'}</label>
+              <input type="tel" class="form-input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">${isEN ? 'Message' : 'Mesajınız'} <span class="required">*</span></label>
+            <textarea class="form-textarea" required placeholder="${isEN ? 'How can we help you?' : 'Size nasıl yardımcı olabiliriz?'}"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">${isEN ? 'Send Message' : 'Mesajı Gönder'} →</button>
+        </form>
+      </div>
+    </div>
+  `;
+  document.getElementById('contactModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+</script>
+
+</body>
+</html>
